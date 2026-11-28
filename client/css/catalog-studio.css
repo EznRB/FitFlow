@@ -12,3 +12,9 @@
 :is(#app-screen,#modal-body) .catalog-library{color:#24384d}
 :is(#app-screen,#modal-body) .catalog-entry-copy details summary,:is(#app-screen,#modal-body) .catalog-entry-copy small{color:#596779}
 :is(#app-screen,#modal-body) .catalog-evidence-note{color:#4d3e30}
+:is(#app-screen,#modal-body) .catalog-table tbody tr:hover{background:#f2f6fa}
+:is(#app-screen,#modal-body) .catalog-actions .btn{color:#52677d}
+:is(#app-screen,#modal-body) .catalog-actions .btn:hover{background:#e7eef5;color:#172e45}
+:is(#app-screen,#modal-body) .catalog-group .badge{color:#245287;background:#e5eef8}
+:is(#app-screen,#modal-body) .catalog-status .badge-success{color:#216246;background:#e0f0e8}
+:is(#app-screen,#modal-body) .catalog-status .badge-secondary{color:#4c5b6c;background:#e9edf2}
