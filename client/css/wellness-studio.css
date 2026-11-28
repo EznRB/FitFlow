@@ -1,0 +1,79 @@
+/* Nutrition is a calculation desk; training fundamentals is a conversation notebook.
+   No fabricated charts, data or scientific claims are used as decoration. */
+.nutrition-studio, .ia-page { max-width:1280px; }
+.nutrition-studio .science-heading, .ia-page .science-heading { padding:8px 0 24px; margin-bottom:24px; }
+.nutrition-studio .science-heading h2, .ia-page .science-heading h2 { font-family:var(--font-heading); font-weight:600; font-size:clamp(32px,3.5vw,46px); line-height:1.08; letter-spacing:-.025em; }
+.nutrition-studio .science-meta { display:inline-block; border-left:2px solid var(--primary-500); padding-left:12px; }
+.nutrition-journey { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; border-bottom:1px solid var(--border-color); padding:0 0 23px; margin-bottom:28px; }
+.nutrition-journey > div { display:grid; grid-template-columns:30px minmax(0,1fr); gap:3px 8px; align-items:baseline; }
+.nutrition-journey span { grid-row:span 2; color:var(--primary-400); font:500 20px var(--font-heading); }
+.nutrition-journey strong { font-size:13px; font-weight:500; }
+.nutrition-journey small { font-size:11px; color:var(--text-secondary); }
+.nutrition-studio .science-layout { grid-template-columns:minmax(0,1.12fr) minmax(0,1fr); gap:24px; }
+.nutrition-studio #nutrition-form { background:transparent; border:0; padding:0 12px 0 0; }
+.nutrition-studio .science-section-index { display:grid; place-items:center; min-width:30px; height:30px; border:1px solid var(--border-color); border-radius:50%; line-height:1; }
+.nutrition-studio .science-fields { gap:19px 18px; }
+.nutrition-studio .science-fields input, .nutrition-studio .science-fields select { background:#141f2d; border-color:#344153; min-height:49px; }
+.nutrition-studio .science-result { background:#eae5db; color:#172333; border:0; border-radius:8px; padding:28px; box-shadow:none; }
+.nutrition-studio .science-result h3, .nutrition-studio .science-result strong, .nutrition-studio .science-total { color:#172333; }
+.nutrition-studio .science-result p, .nutrition-studio .science-result span, .nutrition-studio .science-result li, .nutrition-studio .science-result summary { color:#485565; }
+.nutrition-studio .science-result .science-kicker { color:#91400f; }
+.nutrition-studio .science-result h3 { font:600 29px/1.15 var(--font-heading); text-transform:none; }
+.nutrition-studio .science-empty-metrics { min-height:160px; justify-content:center; border-color:#bdc0bc; margin:24px 0; }
+.nutrition-studio .science-empty-metrics strong { font:500 27px/1.15 var(--font-heading); }
+.nutrition-studio .science-macros, .nutrition-studio .science-calculation { border-color:#bdc0bc; }
+.nutrition-studio .science-formula { background:#dedbd3; color:#172333; }
+.nutrition-studio .science-total { font-family:var(--font-heading); }
+.nutrition-studio #nutrition-account { border-radius:0; background:transparent; border-width:1px 0; padding:25px 0; margin-top:8px; }
+.nutrition-studio #nutrition-account .science-note { max-width:84ch; }
+.nutrition-studio .science-method { border-top:0; padding-top:5px; }
+.ia-studio-layout { display:grid; grid-template-columns:minmax(210px,.32fr) minmax(0,1fr); gap:30px; align-items:start; }
+.ia-field-guide { padding:18px 0; }
+.ia-field-guide h3 { font:500 29px/1.12 var(--font-heading); text-transform:none; letter-spacing:-.015em; margin:16px 0; }
+.ia-field-guide > p { font-size:13px; }
+.ia-field-guide ol { list-style:none; counter-reset:guide; padding:0; margin:27px 0; }
+.ia-field-guide li { position:relative; counter-increment:guide; padding:16px 0 16px 30px; border-top:1px solid var(--border-color); }
+.ia-field-guide li::before { content:counter(guide,decimal-leading-zero); position:absolute; left:0; top:16px; font:400 12px/1.5 var(--font-family); color:var(--primary-400); }
+.ia-field-guide li strong { display:block; font-size:13px; font-weight:500; margin-bottom:6px; }
+.ia-field-guide li span { display:block; color:var(--text-secondary); font-size:12px; line-height:1.6; }
+.ia-guide-note { border-left:2px solid var(--primary-500); padding:2px 0 2px 14px; }
+.ia-guide-note > span { font-size:12px; font-weight:500; }
+.ia-guide-note p { font-size:12px; margin:8px 0; }
+.ia-page .ia-workspace { border-radius:8px; border-color:#344153; background:#141f2d; }
+.ia-page .ia-workspace-header { padding:18px 23px; background:#1b2939; }
+.ia-page .ia-thread { min-height:320px; padding:26px; }
+.ia-page .ia-welcome h3 { font-family:var(--font-heading); font-size:31px; font-weight:500; }
+.ia-page .ia-suggestions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.ia-page .ia-suggestions button { min-height:56px; border-radius:5px; line-height:1.5; background:transparent; }
+.ia-page .ia-compose { background:#111b28; }
+.ia-page .ia-compose textarea { background:#1b2939; border-color:#415064; }
+.ia-page .ia-principles { margin-top:30px; }
+.ia-page .ia-principles summary { min-height:44px; padding-top:8px; }
+@media (max-width:1100px) {
+  .ia-studio-layout { grid-template-columns:minmax(180px,.3fr) minmax(0,1fr); gap:20px; }
+  .ia-field-guide h3 { font-size:25px; }
+  .nutrition-journey { gap:12px; }
+}
+@media (max-width:900px) {
+  .nutrition-studio .science-layout { grid-template-columns:1fr; }
+  .nutrition-studio #nutrition-form { padding-right:0; }
+  .nutrition-studio .science-result { position:static; }
+  .ia-studio-layout { grid-template-columns:1fr; }
+  .ia-field-guide { border-bottom:1px solid var(--border-color); padding:0 0 18px; }
+  .ia-field-guide h3 { font-size:25px; margin:10px 0; }
+  .ia-field-guide h3 br { display:none; }
+  .ia-field-guide ol { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px; margin:16px 0; }
+  .ia-field-guide li { padding:12px 0 0; }
+  .ia-field-guide li::before { position:static; display:block; margin-bottom:6px; }
+  .ia-guide-note { max-width:65ch; }
+}
+@media (max-width:600px) {
+  .nutrition-journey { grid-template-columns:1fr; gap:14px; }
+  .nutrition-journey > div { grid-template-columns:30px minmax(0,1fr); }
+  .nutrition-studio .science-result { padding:23px; }
+  .ia-field-guide ol { grid-template-columns:1fr; gap:0; }
+  .ia-field-guide li { padding:12px 0 12px 30px; }
+  .ia-field-guide li::before { position:absolute; top:12px; }
+  .ia-page .ia-suggestions { grid-template-columns:1fr; }
+  .ia-page .ia-thread { padding:22px 18px; }
+}

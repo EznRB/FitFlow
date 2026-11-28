@@ -1,0 +1,102 @@
+/* Presence and billing: a reception journal and a clear membership statement.
+   Scoped by route containers: the approved dashboard is intentionally untouched. */
+#app-screen :is(#aluno-checkin-container,#aluno-mensalidade-container,.finance-studio-page,.presence-page,.ff-checkout) { --management-line:#304052; --management-muted:#a9b5c5; }
+#app-screen :is(#aluno-checkin-container,#aluno-mensalidade-container) .ff-student-heading { max-width:none; padding:0 0 24px; margin:0 0 26px; }
+#app-screen :is(#aluno-checkin-container,#aluno-mensalidade-container) .ff-student-heading h2 { text-transform:none; font-size:clamp(32px,3.5vw,44px); letter-spacing:-.025em; }
+#app-screen :is(#aluno-checkin-container,#aluno-mensalidade-container) .ff-student-heading p { max-width:64ch; color:var(--management-muted); }
+/* The entry counter and the action share one reception panel; history reads as a ledger. */
+#app-screen #aluno-checkin-container .ff-student-start { display:grid; grid-template-columns:minmax(0,1fr) minmax(220px,.75fr); gap:22px 36px; padding:32px; border:1px solid #546070; border-left:4px solid #ff8b35; border-radius:8px; background:linear-gradient(90deg,#152131 30%,rgba(14,23,36,.89)),url('/img/login-gym.webp') center 50%/cover; }
+#app-screen #aluno-checkin-container .ff-student-start > div:first-child { min-width:0; border-right:1px solid #536071; padding-right:30px; }
+#app-screen #aluno-checkin-container .ff-student-stat-label { display:block; max-width:24ch; color:#d2dae4; font-size:13px; line-height:1.6; }
+#app-screen #aluno-checkin-container .ff-student-count { display:block; font:600 clamp(58px,6vw,80px)/1.12 var(--font-heading); color:#fff4e7; letter-spacing:-.04em; margin-top:8px; font-variant-numeric:tabular-nums; }
+#app-screen #aluno-checkin-container .ff-student-start > .btn { width:100%; min-height:52px; white-space:normal; text-align:center; }
+#app-screen #aluno-checkin-container .ff-student-start :is(.ff-student-feedback,.ff-student-recovery) { grid-column:1/-1; margin:0; }
+#app-screen #aluno-checkin-container .ff-student-start .ff-student-feedback:empty { display:none; }
+#app-screen #aluno-checkin-container .ff-student-recovery { display:flex; flex-wrap:wrap; gap:12px; }
+#app-screen #aluno-checkin-container .ff-student-recovery .btn[hidden] { display:none; }
+#app-screen :is(#aluno-checkin-container,#aluno-mensalidade-container) > .ff-student-section { padding:26px 28px; border:1px solid var(--management-line); border-radius:8px; background:#131f2d; box-shadow:none; }
+#app-screen :is(#aluno-checkin-container,#aluno-mensalidade-container) .ff-student-section > h3 { font:600 23px/1.3 var(--font-heading); text-transform:none; margin:0 0 22px; }
+#app-screen :is(#aluno-checkin-container,#aluno-mensalidade-container) .ff-student-records { margin:0; }
+#app-screen :is(#aluno-checkin-container,#aluno-mensalidade-container) .ff-student-records li { padding:20px 0; border-bottom:1px solid var(--management-line); gap:16px; font-size:14px; }
+#app-screen :is(#aluno-checkin-container,#aluno-mensalidade-container) .ff-student-records li:last-child { border-bottom:0; padding-bottom:0; }
+#app-screen #aluno-checkin-container .ff-student-records time { font-variant-numeric:tabular-nums; color:#d2dae4; font-size:13px; }
+/* Membership statement: plan facts on paper, renewal instructions separated below. */
+#app-screen #aluno-mensalidade-container > .ff-student-membership { background:#eee9de; border-color:#d0c7b6; color:#1b2837; padding:28px 30px; margin-bottom:28px; border-top:4px solid #ec893d; }
+#app-screen #aluno-mensalidade-container .ff-student-membership .ff-student-section-top { align-items:center; border-bottom:1px solid #c7bfaf; padding-bottom:20px; gap:16px; }
+#app-screen #aluno-mensalidade-container .ff-student-membership h3 { text-transform:none; font:600 26px/1.2 var(--font-heading); }
+#app-screen #aluno-mensalidade-container .ff-student-status { border:1px solid #a59e91; background:#e1dccf; color:#263629; font-size:12px; padding:7px 11px; }
+#app-screen #aluno-mensalidade-container .ff-student-prescription { grid-template-columns:repeat(4,minmax(0,1fr)); gap:22px; margin:25px 0; }
+#app-screen #aluno-mensalidade-container .ff-student-prescription > div + div { padding-left:20px; border-left:1px solid #c7bfaf; }
+#app-screen #aluno-mensalidade-container .ff-student-prescription dt { color:#4d5b66; font-size:12px; margin-bottom:9px; }
+#app-screen #aluno-mensalidade-container .ff-student-prescription dd { color:#1b2837; font:600 clamp(20px,2vw,27px)/1.25 var(--font-heading); text-transform:none; }
+#app-screen #aluno-mensalidade-container .ff-student-payment-action { display:grid; grid-template-columns:minmax(220px,.8fr) minmax(0,1.4fr); align-items:start; gap:12px 24px; padding-top:24px; border-top:1px solid #c7bfaf; }
+#app-screen #aluno-mensalidade-container .ff-student-payment-action .btn { grid-row:span 2; min-height:50px; white-space:normal; width:100%; }
+#app-screen #aluno-mensalidade-container .ff-student-payment-action p { margin:0; color:#4d5b66; font-size:12px; line-height:1.65; }
+#app-screen #aluno-mensalidade-container .ff-student-payment-action [data-checkout-status] { font-size:13px; color:#263b31; }
+#app-screen #aluno-mensalidade-container .ff-student-payments strong { font:600 24px/1.2 var(--font-heading); color:#f4f0e8; }
+#app-screen #aluno-mensalidade-container .ff-student-payments span { font-size:12px; color:#b6c1cf; line-height:1.6; }
+/* Admin reception: a quiet summary, an explicit historical ledger. */
+#app-screen .presence-page .presence-heading { margin-bottom:28px; align-items:start; }
+#app-screen .presence-page .presence-heading h2 { text-transform:none; font-size:clamp(32px,3.4vw,44px); }
+#app-screen .presence-page .presence-today { grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); border:1px solid #d0c7b6; border-top:4px solid #ec893d; padding:26px 30px; }
+#app-screen .presence-page .presence-today-numbers > div { padding-left:24px; border-left:1px solid #c7bfaf; }
+#app-screen .presence-page .presence-history { border:1px solid var(--management-line); background:#131f2d; border-radius:8px; overflow:hidden; }
+#app-screen .presence-page .presence-history-heading { padding:25px 26px 0; }
+#app-screen .presence-page .presence-history-heading h3 { text-transform:none; font-size:25px; }
+#app-screen .presence-page .presence-filters { margin:0; padding:22px 26px; background:#172534; border-bottom:1px solid var(--management-line); }
+#app-screen .presence-page .presence-ledger { border:0; border-radius:0; background:transparent; padding:8px 24px; }
+/* Admin payments: actions get their own operational rail, statement stays readable. */
+#app-screen .finance-studio-page > .page-header { display:block; margin-bottom:26px; }
+#app-screen .finance-studio-page h2 { text-transform:none; font-size:clamp(32px,3.4vw,44px); letter-spacing:-.025em; }
+#app-screen .finance-studio-page .page-header > div:first-child p { max-width:64ch; line-height:1.7; font-size:14px; }
+#app-screen .finance-studio-page .admin-page-actions { display:grid; grid-template-columns:minmax(145px,.8fr) minmax(190px,1.3fr) auto auto; align-items:center; gap:12px; padding:20px; margin-top:26px; background:#172534; border:1px solid var(--management-line); border-radius:8px; }
+#app-screen .finance-studio-page .admin-page-actions .form-group { margin:0; min-width:0; width:100%; }
+#app-screen .finance-studio-page .admin-page-actions :is(input,select) { min-height:44px; width:100%; }
+#app-screen .finance-studio-page .admin-page-actions .btn { white-space:normal; }
+#app-screen .finance-studio-page .btn-success { background:#ff8b35; border-color:#ff8b35; color:#20150e; }
+#app-screen .finance-studio-page .btn-danger { background:transparent; border-color:#795342; color:#ffc29c; }
+#app-screen .finance-studio-page .admin-table-scroll { padding:0 24px 12px; background:#131f2d; border:1px solid var(--management-line); border-radius:8px; }
+#app-screen .finance-studio-page .workspace-finance-note { padding:25px 0; margin-bottom:8px; border-bottom:1px solid var(--management-line); }
+#app-screen .finance-studio-page .workspace-finance-note strong { font:600 23px/1.3 var(--font-heading); color:#f3f0e9; }
+#app-screen .finance-studio-page .workspace-finance-note p { max-width:80ch; }
+#app-screen :is(.finance-studio-page,.presence-page) tbody td { padding-block:18px !important; }
+#app-screen :is(.finance-studio-page,.presence-page) .management-list-state { padding:42px 24px; text-align:center; max-width:65ch; margin:auto; }
+#app-screen :is(.finance-studio-page,.presence-page) .management-list-state h3 { font:600 24px/1.3 var(--font-heading); text-transform:none; }
+/* Only the shell is styled here. Mercado Pago's card fields remain inside its SDK. */
+#app-screen .ff-checkout { max-width:1160px; }
+#app-screen .ff-checkout-heading { border-bottom:1px solid var(--management-line); padding-bottom:24px; }
+#app-screen .ff-checkout-heading h2 { text-transform:none; font-size:clamp(32px,3.4vw,44px); }
+#app-screen .ff-checkout-heading p { color:var(--management-muted); line-height:1.7; font-size:14px; }
+#app-screen .ff-checkout-test { background:#32291b; color:#f6d299; border-color:#7d6234; border-radius:6px; font-size:13px; line-height:1.6; }
+#app-screen .ff-checkout-grid { gap:24px; grid-template-columns:minmax(260px,.8fr) minmax(0,1.2fr); }
+#app-screen .ff-checkout-card { background:#131f2d; border:1px solid var(--management-line); border-radius:8px; padding:28px; }
+#app-screen .ff-checkout-card h3 { font:600 25px/1.2 var(--font-heading); text-transform:none; }
+#app-screen .ff-checkout-card:first-child { border-top:4px solid #ec893d; }
+#app-screen .ff-checkout-card > p { font-size:13px; color:var(--management-muted); line-height:1.7; }
+#app-screen .ff-checkout-card > label { color:#c7d1de; font-size:13px; }
+#app-screen .ff-checkout-card > select { background:#0e1824; color:#f1f3f5; border-color:#526073; min-height:48px; font-size:14px; }
+#app-screen .ff-checkout-card > .btn { width:100%; white-space:normal; min-height:46px; }
+#app-screen :is(.finance-studio-page,.presence-page,#aluno-checkin-container,#aluno-mensalidade-container,.ff-checkout) :is(button,a,input,select):focus-visible { outline:2px solid #ffb579; outline-offset:4px; }
+@media(max-width:1100px) {
+  #app-screen .finance-studio-page .admin-page-actions { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #app-screen #aluno-mensalidade-container .ff-student-prescription { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #app-screen #aluno-mensalidade-container .ff-student-prescription > div:nth-child(3) { padding-left:0; border-left:0; }
+}
+@media(max-width:760px) {
+  #app-screen #aluno-checkin-container .ff-student-start, #app-screen .presence-page .presence-today, #app-screen .ff-checkout-grid { grid-template-columns:minmax(0,1fr); }
+  #app-screen #aluno-checkin-container .ff-student-start > div:first-child { border-right:0; padding-right:0; }
+  #app-screen #aluno-mensalidade-container .ff-student-payment-action { grid-template-columns:minmax(0,1fr); }
+  #app-screen .presence-page .presence-today-numbers > div:first-child { padding-left:0; border-left:0; }
+  #app-screen :is(#aluno-checkin-container,#aluno-mensalidade-container) > .ff-student-section, #app-screen #aluno-checkin-container .ff-student-start { padding:24px 20px; }
+  #app-screen .presence-page .presence-history-heading { padding-inline:20px; }
+  #app-screen .presence-page .presence-filters { padding:20px; }
+  #app-screen .presence-page .presence-ledger { padding-inline:14px; }
+  #app-screen .ff-checkout-card { padding:22px; }
+}
+@media(max-width:480px) {
+  #app-screen .finance-studio-page .admin-page-actions { grid-template-columns:minmax(0,1fr); padding:16px; }
+  #app-screen #aluno-mensalidade-container .ff-student-section-top { flex-wrap:wrap; }
+  #app-screen #aluno-mensalidade-container .ff-student-prescription { gap:20px 14px; }
+  #app-screen #aluno-mensalidade-container .ff-student-prescription > div + div { padding-left:12px; }
+  #app-screen #aluno-mensalidade-container .ff-student-prescription > div:nth-child(3) { padding-left:0; }
+}

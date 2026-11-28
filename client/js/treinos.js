@@ -92,8 +92,8 @@ const TreinosView = {
   renderizarGradeAlunos(alunos) {
     const grid = document.getElementById('treinos-alunos-grid'); if (!grid) return;
     grid.innerHTML = alunos.length ? alunos.filter(a => this.idValido(a.id)).map(a => `
-      <button type="button" class="kpi-card" data-student="${a.id}" style="cursor:pointer;text-align:left">
-        <div class="kpi-icon"><i data-lucide="user"></i></div>
+      <button type="button" class="kpi-card training-student-card" data-student="${a.id}" style="cursor:pointer;text-align:left">
+        <div class="kpi-icon training-student-monogram" aria-hidden="true">${this.escapar(a.name.trim().split(/\s+/).slice(0, 2).map(part => part[0]).join('').toUpperCase())}</div>
         <div class="kpi-content"><div class="kpi-label">${this.escapar(a.name)}</div>
           <span class="badge badge-success">Matrícula ativa</span><p>Consultar fichas e planejar</p><span class="workspace-student-action">Ver fichas <i data-lucide="arrow-up-right" aria-hidden="true"></i></span></div>
       </button>`).join('') : '<p>Nenhum aluno elegível encontrado.</p>';
@@ -173,9 +173,9 @@ const TreinosView = {
     this.icones(tbody);
   },
   exerciciosDetalhes(exercises) {
-    return (exercises || []).map((ex, index) => `<article class="workout-exercise-editor">
-      <strong>${index + 1}. ${this.escapar(ex.name)}</strong><p>${this.escapar(ex.muscleGroup || 'Grupo não informado')}</p>
-      <p>${this.escapar(ex.sets)} séries · ${this.escapar(ex.reps)} repetições · Pausa: ${ex.restSeconds == null ? 'não informada' : `${this.escapar(ex.restSeconds)} s`}</p>
+    return (exercises || []).map((ex, index) => `<article class="workout-exercise-editor training-prescription">
+      <header class="training-prescription-heading"><span class="training-order" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span><div><strong>${this.escapar(ex.name)}</strong><p>${this.escapar(ex.muscleGroup || 'Grupo não informado')}</p></div></header>
+      <dl class="training-prescription-dose"><div><dt>Séries</dt><dd>${this.escapar(ex.sets)}</dd></div><div><dt>Repetições</dt><dd>${this.escapar(ex.reps)}</dd></div><div><dt>Pausa</dt><dd>${ex.restSeconds == null ? 'Não informada' : `${this.escapar(ex.restSeconds)} s`}</dd></div></dl>
       <p>Carga sugerida: ${this.escapar(ex.suggestedLoad || 'não informada')} · Última carga registrada: ${ex.workoutLogs?.[0] ? `${this.escapar(ex.workoutLogs[0].weight)} kg` : 'não informada'}</p>
       ${ex.notes ? `<p>${this.escapar(ex.notes)}</p>` : ''}${this.origemExercicio(ex)}</article>`).join('');
   },

@@ -1,0 +1,84 @@
+/* Training workspace: an athlete directory and a readable prescription sheet. */
+#app-screen #treinos-view-alunos > .page-header,
+#app-screen #treinos-view-fichas > .page-header { border-bottom: 1px solid #334154; padding-bottom: 26px; margin-bottom: 28px; }
+#app-screen #treinos-view-alunos .page-header h2,
+#app-screen #treinos-view-fichas .page-header h2 { font-size: clamp(32px, 3.4vw, 46px); line-height: 1.08; text-transform: none; }
+#app-screen #treinos-alunos-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px !important; }
+#app-screen #treinos-alunos-grid .training-student-card { position: relative; display: flex; flex-direction: row; align-items: flex-start; gap: 20px; padding: 24px; min-height: 160px; border: 1px solid #334154; border-top: 1px solid #334154; border-radius: 8px; background: #192536; box-shadow: none; transition: background .16s, border-color .16s; }
+#app-screen #treinos-alunos-grid .training-student-card:hover { background: #213044; border-color: #c18558; transform: none; }
+#app-screen #treinos-alunos-grid .training-student-monogram { flex: 0 0 48px; width: 48px; height: 48px; display: grid; place-items: center; background: #314052; color: #f4c29c; border: 1px solid #4a5b70; border-radius: 50%; font: 600 18px var(--font-heading); }
+#app-screen #treinos-alunos-grid .kpi-content { flex: 1; min-width: 0; }
+#app-screen #treinos-alunos-grid .kpi-label { font: 600 23px/1.2 var(--font-heading); letter-spacing: 0; text-transform: none; overflow-wrap: anywhere; margin: 0 0 12px; color: #f5f1e9; }
+#app-screen #treinos-alunos-grid .kpi-card p { color: #a9b8c9; margin: 12px 0 16px; font-size: 13px; }
+#app-screen #treinos-alunos-grid .workspace-student-action { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid #344255; color: #f4ad78; font-size: 13px; font-weight: 600; }
+#app-screen #treinos-alunos-grid .workspace-student-action svg { width: 17px; height: 17px; }
+#app-screen #treinos-view-fichas .admin-table-scroll { padding: 0 22px; border-top: 3px solid #e98a48; border-radius: 8px; }
+#app-screen #treinos-table-body td { padding-block: 22px; vertical-align: middle; }
+#app-screen #treinos-table-body td:first-child strong { font: 600 23px/1.2 var(--font-heading); text-transform: none; color: #f5f1e9; }
+#app-screen #treinos-table-body td:first-child p { color: #a9b8c9; max-width: 48ch; line-height: 1.6; font-size: 13px; margin-top: 8px; }
+#app-screen #treinos-table-body td:nth-child(2) { text-align: center; font: 600 24px var(--font-heading); font-variant-numeric: tabular-nums; }
+/* Scope to workout content so payment and nutrition dialogs retain their identity. */
+#modal .workout-builder { gap: 28px; }
+#modal .workout-catalog { background: #121e2e; border: 1px solid #354357; border-radius: 8px; padding: 20px; }
+#modal .workout-catalog h4 { margin: 0 0 18px; font: 600 25px var(--font-heading); text-transform: none; }
+#modal .workout-catalog-list { scrollbar-width: thin; scrollbar-color: #69778b #172333; }
+#modal .workout-catalog-item { padding: 14px 0; border-bottom: 1px solid #334154; background: transparent; }
+#modal .workout-catalog-item .btn { width: 100%; padding: 0 0 8px; color: #f1ede6; line-height: 1.5; }
+#modal .workout-catalog-item .btn svg { flex-shrink: 0; color: #f4ad78; }
+#modal .workout-catalog-item p { color: #b0bdce; margin: 3px 0; font-size: 12px; }
+#modal .workout-metadata { border: 1px solid #455266; border-radius: 8px; padding: 20px; margin: 0 0 24px; }
+#modal .workout-metadata legend { padding: 0 9px; color: #f4ad78; font: 600 19px var(--font-heading); }
+#modal .workout-prescription-heading { padding-bottom: 15px; border-bottom: 1px solid #455266; margin-bottom: 20px; }
+#modal .workout-prescription-heading h4 { font: 600 27px var(--font-heading); margin-bottom: 8px; text-transform: none; }
+#modal .workout-exercise-editor { border: 1px solid #415065; border-left: 3px solid #f09250; border-radius: 7px; padding: 22px; margin-bottom: 18px; }
+#modal .workout-exercise-head { padding-bottom: 14px; border-bottom: 1px solid #3b495d; margin-bottom: 18px; }
+#modal .exercicio-numero { color: #f5b481; font: 600 24px var(--font-heading); }
+#modal .training-prescription { background: #f1ede4; color: #243043; border: 1px solid #d4cbbc; border-left: 3px solid #d66e2b; }
+#modal .training-prescription-heading { display: flex; gap: 16px; align-items: flex-start; }
+#modal .training-order { font: 600 31px/1 var(--font-heading); color: #a65b2f; min-width: 32px; }
+#modal .training-prescription-heading strong { font: 600 25px/1.2 var(--font-heading); color: #192638; }
+#modal .training-prescription p { color: #4e5967; line-height: 1.65; }
+#modal .training-prescription-heading p { margin: 6px 0 0; }
+#modal .training-prescription-dose { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 22px 0 16px; border-block: 1px solid #c8c1b5; padding: 15px 0; gap: 16px; }
+#modal .training-prescription-dose dt { font-size: 12px; color: #57606b; margin-bottom: 7px; }
+#modal .training-prescription-dose dd { font: 600 26px/1.1 var(--font-heading); color: #192638; margin: 0; overflow-wrap: anywhere; }
+#modal .training-prescription a { color: #8b461f; }
+#app-screen .sessions-page .sessions-workouts { gap: 14px; }
+#app-screen .sessions-page .sessions-workout { background: #1b293b; border: 1px solid #3b4b61; border-left: 3px solid #dd8b50; border-radius: 8px; padding: 24px; text-align: left; }
+#app-screen .sessions-page .sessions-workout[aria-pressed="true"] { background: #304052; border-color: #f3ae7c; }
+#app-screen .sessions-page .sessions-workout strong { display: block; font: 600 26px/1.2 var(--font-heading); color: #f5f1e9; text-transform: none; margin-bottom: 12px; }
+#app-screen .sessions-page .sessions-workout span { display: block; font-size: 13px; line-height: 1.6; color: #b4c1d1; }
+@media (max-width: 1000px) { #app-screen #treinos-alunos-grid { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { #app-screen #treinos-alunos-grid .training-student-card { padding: 19px; gap: 14px; } #modal .training-prescription { padding: 18px; } #modal .training-prescription-dose { gap: 10px; } #modal .training-prescription-dose dd { font-size: 22px; } }
+@media (prefers-reduced-motion: reduce) { #app-screen #treinos-alunos-grid .training-student-card { transition: none; } }
+/* The student's prescription is a separate reading surface from dashboard cards. */
+#app-screen #aluno-treino-container .ff-student-heading { max-width: 84ch; }
+#app-screen #aluno-treino-container .ff-student-heading h2 { font-size: clamp(32px, 3.5vw, 46px); text-transform: none; }
+#app-screen #aluno-treino-container .ff-student-toolbar { display: flex; justify-content: flex-end; margin: 0 0 22px; }
+#app-screen #aluno-treino-container .aluno-treino-card { border: 1px solid #435064; border-radius: 8px; background: #182536; overflow: hidden; margin-bottom: 30px; }
+#app-screen #aluno-treino-container .aluno-treino-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 28px; border: 0; border-top: 3px solid #ed9658; border-bottom: 1px solid #455165; padding: 27px 30px; background: #243349; }
+#app-screen #aluno-treino-container .aluno-treino-header h3 { color: #f6f1e8; font: 600 clamp(26px, 2.5vw, 34px)/1.15 var(--font-heading); text-transform: none; margin: 0; overflow-wrap: anywhere; }
+#app-screen #aluno-treino-container .aluno-treino-header p { margin-top: 12px; color: #c1cbd8; max-width: 60ch; line-height: 1.65; }
+#app-screen #aluno-treino-container .treino-meta { flex: 0 0 auto; max-width: 28ch; color: #c1cbd8; font-size: 12px; line-height: 1.85; text-align: right; padding-left: 22px; border-left: 1px solid #526074; overflow-wrap: anywhere; }
+#app-screen #aluno-treino-container .aluno-treino-body { padding: 0 30px; }
+#app-screen #aluno-treino-container .aluno-exercicio { padding: 30px 0; border-bottom: 1px solid #455165; }
+#app-screen #aluno-treino-container .aluno-exercicio:last-child { border-bottom: 0; }
+#app-screen #aluno-treino-container .aluno-exercicio-top { align-items: center; gap: 20px; }
+#app-screen #aluno-treino-container .aluno-exercicio-nome { gap: 16px; min-width: 0; }
+#app-screen #aluno-treino-container .aluno-exercicio-numero { background: transparent; color: #f4af7e; border: 0; width: 36px; height: 40px; font: 500 34px/1 var(--font-heading); }
+#app-screen #aluno-treino-container .aluno-exercicio-nome h4 { font: 600 26px/1.2 var(--font-heading); text-transform: none; color: #f5f1e9; overflow-wrap: anywhere; }
+#app-screen #aluno-treino-container .aluno-exercicio-top .btn { flex-shrink: 0; font-size: 12px; min-height: 40px; color: #c8d2df; border-color: #566579; }
+#app-screen #aluno-treino-container .aluno-exercicio > .ff-student-prescription { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 22px 0 16px; padding: 0; background: #f1ede4; border: 1px solid #d6cdbd; border-radius: 6px; overflow: hidden; color: #1c293a; }
+#app-screen #aluno-treino-container .ff-student-prescription > div { padding: 20px 23px; min-width: 0; }
+#app-screen #aluno-treino-container .ff-student-prescription > div + div { border-left: 1px solid #d1c7b8; }
+#app-screen #aluno-treino-container .ff-student-prescription dt { color: #4d5865; font-size: 12px; line-height: 1.5; margin-bottom: 10px; }
+#app-screen #aluno-treino-container .ff-student-prescription dd { color: #1c293a; font: 600 clamp(22px, 2.3vw, 29px)/1.2 var(--font-heading); margin: 0; overflow-wrap: anywhere; }
+#app-screen #aluno-treino-container .ff-student-prescription > .ff-student-last-log { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(130px, 1fr) minmax(0, 2fr); align-items: start; gap: 20px; border: 0; border-top: 1px solid #b6c0cd; background: #dfe5eb; padding-block: 16px; }
+#app-screen #aluno-treino-container .ff-student-last-log dt { color: #4d5865; margin: 0; padding-top: 3px; }
+#app-screen #aluno-treino-container .ff-student-last-log dd { color: #26394d; font-size: 20px; }
+#app-screen #aluno-treino-container .ff-student-last-log dd small { color: #4d5865; font: 400 12px/1.6 var(--font-family); margin-top: 5px; }
+#app-screen #aluno-treino-container .ff-student-detail { font-size: 12px; color: #b1bece; }
+#app-screen #aluno-treino-container .aluno-exercicio-notas { padding: 13px 16px; margin: 14px 0; background: #243349; border-left: 2px solid #b68059; color: #c9d3df; line-height: 1.65; font-size: 14px; }
+#app-screen #aluno-treino-container .ff-student-origin { padding-top: 10px; color: #aebccd; font-size: 12px; line-height: 1.65; }
+@media (max-width: 820px) { #app-screen #aluno-treino-container .aluno-treino-header { flex-direction: column; gap: 16px; } #app-screen #aluno-treino-container .treino-meta { text-align: left; padding-left: 0; border-left: 0; max-width: none; } #app-screen #aluno-treino-container .aluno-exercicio-top { align-items: flex-start; flex-direction: column; } #app-screen #aluno-treino-container .ff-student-prescription > div { padding: 17px; } }
+@media (max-width: 580px) { #app-screen #aluno-treino-container .aluno-treino-header { padding: 22px; } #app-screen #aluno-treino-container .aluno-treino-body { padding: 0 20px; } #app-screen #aluno-treino-container .aluno-exercicio > .ff-student-prescription { grid-template-columns: repeat(2, minmax(0, 1fr)); } #app-screen #aluno-treino-container .ff-student-prescription > div:first-child { grid-column: 1 / -1; border-bottom: 1px solid #d1c7b8; } #app-screen #aluno-treino-container .ff-student-prescription > div:nth-child(2) { border-left: 0; } #app-screen #aluno-treino-container .ff-student-prescription > .ff-student-last-log { grid-template-columns: 1fr; gap: 10px; } #app-screen #aluno-treino-container .aluno-exercicio-nome h4 { font-size: 24px; } }

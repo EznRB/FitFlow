@@ -479,12 +479,15 @@ const App = {
           </div>
         </div>
 
+        <section class="catalog-discovery" aria-label="Explorar biblioteca"><div class="catalog-discovery-intro"><span class="workspace-kicker">Conheça o movimento</span><h3>Uma biblioteca para construir seu treino.</h3><p>Busque por nome ou grupo muscular. Abra o exercício para consultar execução, equipamentos e créditos.</p><span class="catalog-media-note">Fotos quando disponíveis na fonte · referências textuais identificadas</span></div>
         <div class="catalog-toolbar">
           <div class="catalog-search"><label for="filtro-nome-exercicio">Buscar exercício</label><input id="filtro-nome-exercicio" type="search" placeholder="Nome do movimento…" maxlength="100" disabled></div>
           <div><label for="filtro-grupo-muscular">Grupo muscular</label><select id="filtro-grupo-muscular"><option value="">Todos os grupos</option></select></div>
           <div><label for="filtro-idioma-exercicio">Idioma / origem</label><select id="filtro-idioma-exercicio" disabled><option value="">Todos</option><option value="pt">Português (wger)</option><option value="en">Inglês (wger)</option><option value="local">Cadastros locais</option></select></div>
           <div><label for="filtro-status-exercicio">Disponibilidade</label><select id="filtro-status-exercicio"><option value="true">Ativos</option><option value="false">Inativos</option></select></div>
+          <div><label for="filtro-midia-exercicio">Tipo de referência</label><select id="filtro-midia-exercicio" disabled><option value="image" selected>Com imagem cadastrada</option><option value="">Todas as referências</option><option value="text">Somente texto</option></select></div>
         </div>
+        </section>
         <div class="catalog-caption"><p id="catalog-count" role="status" aria-live="polite">Aguardando consulta</p><p>Contribuições externas têm autoria e licenças próprias. O catálogo não é uma prescrição validada.</p></div>
         <div class="card catalog-library" role="region" aria-label="Resultados do catálogo de exercícios">
           <table class="table catalog-table" role="table">
@@ -575,6 +578,7 @@ const App = {
        * painel de inadimplentes e resumo financeiro.
        */
       pagamentos: `
+        <section class="finance-studio-page">
         <div class="page-header admin-page-header">
           <div>
             <span class="workspace-kicker">Financeiro / recebimentos</span>
@@ -622,6 +626,7 @@ const App = {
             </tbody>
           </table>
         </div>
+        </section>
       `,
 
       // TASK 10 — Área do Aluno: 5 views com containers dedicados
