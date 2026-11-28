@@ -1,5 +1,13 @@
 # Desenvolvimento completo do FitFlow
 
+## Decisão vigente — 28/11/2026
+
+Entrega somente do **aplicativo web**, com referência atual de prazo na **quarta-feira, 02/12/2026**. Revisão web e correção de falhas estão em curso; a versão final ainda não foi declarada pronta. A sequência acordada é revisar/corrigir, fornecer versão e logins para o usuário testar e preparar a apresentação somente após esse teste. Este registro acompanha o desenvolvimento; o relatório acadêmico permanece no outro chat.
+
+Por decisão expressa do usuário, validação em celular físico, rotação Groq e auditoria isolada **não são gates desta entrega**. Isso não comprova sua execução nem certifica segurança integral; segredos continuam proibidos no Git. As exigências e datas anteriores abaixo ficam preservadas como histórico e cedem a esta decisão quando divergirem. Permanecem necessárias a revisão das jornadas web, a verificação pertinente das correções e o teste do usuário.
+
+## Plano anterior — histórico preservado
+
 Meta criada em 07/10/2026 a pedido do usuário. A conclusão exige todos os critérios abaixo; a conclusão de uma etapa não encerra a meta.
 
 ## Prazo e sequência acordada

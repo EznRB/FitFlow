@@ -1,5 +1,13 @@
 # Estado da entrega — atualizado em 23/11/2026
 
+## Estado vigente — 28/11/2026
+
+**Revisão web em curso; versão final ainda não declarada pronta.** O usuário definiu entrega somente do aplicativo web, com referência atual de prazo na **quarta-feira, 02/12/2026**. Próxima sequência: revisar e corrigir falhas web, fornecer versão e logins para seu teste e preparar a apresentação somente depois desse teste. O relatório acadêmico permanece no outro chat.
+
+Validação em celular físico, rotação Groq e auditoria isolada foram dispensadas pelo usuário como gates desta entrega. Essas atividades não passam a constar como realizadas; não há certificação de segurança integral e segredos continuam proibidos no Git. Permanecem a revisão das jornadas web, as verificações pertinentes às correções e o teste do usuário. A publicação e os resultados descritos abaixo são os marcos anteriores registrados, sem nova validação de implantação nesta atualização documental.
+
+## Estado anterior — histórico preservado
+
 ## Estado atual — versão integrada em 23/11
 
 **Atualização mais recente:** PR [30](https://github.com/EznRB/FitFlow/pull/30), merge `cbe463407654cf1db31dbf7b7cc065445b44e89c`. Produção `fit-flow-59jlxhhs2-eznrbs-projects.vercel.app` READY; os dois scripts alterados conferem com os blobs Git, saúde `success` e banco `ready`. CI 45278979825: **1.014 aprovados, zero falhas e um ignorado**, schema/client PostgreSQL aprovados. A alteração funcional corrige somente singular/plural das contagens do catálogo e seletor de exercícios. PRs 27–29 acrescentaram testes e evidências. A [validação de estados](VALIDACAO_ESTADOS_UI_2026_11_23.md) reúne recuperação do chat, planos, catálogo, fichas e painel, teclado e leitura dos ajustes financeiros. Os parágrafos seguintes são marcos anteriores. Permanecem telefone físico, prévia de impressão, rotação Groq e execução isolada dos patches de auditoria; a meta não está concluída.
