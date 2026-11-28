@@ -1,0 +1,96 @@
+/* FitFlow Studio: operational hierarchy, restrained colour and a training-journal rhythm.
+   Loaded after the existing system; no data, routing or authentication contracts change. */
+#app-screen { --sidebar-width: 226px; --studio-line: #283545; --studio-muted: #a4afbf; --studio-panel: #131e2c; --studio-ink: #f4f5f7; background: #0c1420; }
+#app-screen .page-content { max-width: 1600px; padding: 30px clamp(22px, 3vw, 48px) 54px; }
+#app-screen .sidebar { background: #101923; border-color: #26313e; }
+#app-screen .sidebar-header { min-height: 86px; padding: 22px 24px; }
+#app-screen .sidebar-logo { font-size: 29px; letter-spacing: -.035em; gap: 10px; }
+#app-screen .sidebar-logo svg { width: 25px; height: 25px; }
+#app-screen .sidebar-nav { padding: 17px 13px; }
+#app-screen .nav-section-title { padding: 13px 12px 8px; margin-top: 9px; color: #7f8e9f; font-size: 10px; letter-spacing: .13em; }
+#app-screen .nav-item { min-height: 43px; border: 1px solid transparent; border-radius: 7px; padding: 10px 12px; gap: 12px; font-size: 14px; margin-bottom: 5px; color: #b3bdc9; }
+#app-screen .nav-item svg { width: 18px; height: 18px; }
+#app-screen .nav-item.active { color: #ffb477; background: #32261f; border-color: #674127; border-left-width: 1px; }
+#app-screen .nav-item:hover:not(.active) { color: #fff; background: #1b2633; }
+#app-screen .sidebar-footer { padding: 16px 14px; border-color: #26313e; }
+#app-screen .sidebar-user { padding: 3px 6px 15px; }
+#app-screen .sidebar-user-name { font-size: 13px; }
+#app-screen .sidebar-user-role { font-size: 11px; color: #8f9daf; }
+#app-screen .topbar { height: 68px; background: #0c1420; border-color: #25313e; padding-inline: clamp(22px, 3vw, 48px); }
+#app-screen .topbar-title { font-family: var(--font-family); font-weight: 500; font-size: 14px; letter-spacing: 0; text-transform: none; color: #c5ced9; }
+#app-screen .topbar-date { color: #9aa8ba; font-size: 12px; }
+#app-screen .btn { border-radius: 7px; min-height: 42px; font-size: 13px; font-weight: 600; box-shadow: none; }
+#app-screen .btn-primary { color: #20150e; background: #ff8b35; border-color: #ff8b35; }
+#app-screen .btn-primary:hover:not(:disabled) { background: #ffa35d; border-color: #ffa35d; }
+#app-screen .btn-secondary { background: #1c2939; border-color: #3b495b; color: #e7edf5; }
+#app-screen :is(button,a,input,select,summary):focus-visible { outline: 2px solid #ffae6f; outline-offset: 3px; }
+#app-screen .workspace-kicker { font-size: 10px; letter-spacing: .14em; color: #e8a26f; }
+#app-screen .admin-page-header { padding-top: 3px; padding-bottom: 25px; margin-bottom: 24px; border-color: var(--studio-line); }
+#app-screen .admin-page-header h2 { font: 600 clamp(30px, 3vw, 40px)/1.15 var(--font-heading); letter-spacing: -.015em; }
+#app-screen .admin-page-header p { color: #a4afbf !important; font-size: 14px; line-height: 1.6; margin-top: 8px; }
+#app-screen .admin-page-actions { gap: 9px; align-items: center; }
+#app-screen .admin-table-scroll { background: var(--studio-panel); border-color: var(--studio-line); border-radius: 10px; padding: 8px 20px; }
+#app-screen .table th { color: #a9b6c7; background: transparent; font-size: 10px; letter-spacing: .09em; padding-block: 18px; }
+#app-screen .table td { color: #dfe6ef; border-color: #263343; padding-block: 19px; font-size: 13px; }
+#app-screen .table tbody tr:hover { background: #192737; }
+#app-screen .table strong { font-weight: 600; }
+#app-screen .form-control, #app-screen .form-select, #app-screen .admin-search-field input { border-radius: 7px; border-color: #3a485a; background-color: #101a28; color: #e5ebf3; }
+#app-screen .studio-dashboard { gap: 22px; }
+#app-screen .studio-dashboard .dashboard-editorial { --text-primary: #f4f5f7; --text-secondary: #a4afbf; grid-template-columns: minmax(0, 1fr) 255px; min-height: 0; background: transparent; color: var(--studio-ink); border-radius: 0; gap: 36px; margin-bottom: 3px; }
+#app-screen .studio-dashboard .dashboard-editorial-copy { padding: 5px 0 12px; }
+#app-screen .studio-dashboard .dashboard-editorial .workspace-kicker { color: #e8a26f; margin-bottom: 10px; }
+#app-screen .studio-dashboard .dashboard-editorial h2 { font: 600 clamp(34px, 3.3vw, 46px)/1.08 var(--font-heading); margin: 0 0 12px; letter-spacing: -.02em; text-transform: none; }
+#app-screen .studio-dashboard .dashboard-editorial p { max-width: 55ch; color: #a4afbf; font-size: 14px; line-height: 1.6; }
+#app-screen .studio-dashboard .dashboard-editorial-actions { margin-top: 22px; gap: 10px; }
+#app-screen .studio-dashboard .dashboard-editorial .btn-secondary { background: #172333; color: #e5ebf3; border-color: #3a485a; }
+#app-screen .studio-dashboard .dashboard-editorial-photo { border-radius: 9px; min-height: 186px; border: 1px solid #344150; }
+#app-screen .studio-dashboard .dashboard-editorial-photo img { object-position: 58% 53%; opacity: .8; }
+#app-screen .studio-dashboard .dashboard-editorial-photo figcaption { padding: 40px 15px 14px; font: 500 16px var(--font-heading); }
+#app-screen .studio-dashboard .dashboard-editorial-photo small { font-size: 10px; }
+#app-screen .studio-dashboard .kpi-grid { border: 0; gap: 14px; overflow: visible; border-radius: 0; }
+#app-screen .studio-dashboard .premium-kpi-card { padding: 19px 20px; min-height: 149px; border: 1px solid var(--studio-line); border-radius: 9px; gap: 13px; background: #141f2d; text-align: left; }
+#app-screen .studio-dashboard .kpi-card-header { position: absolute; right: 17px; top: 16px; }
+#app-screen .studio-dashboard .kpi-icon-wrapper { color: #8c9caf !important; background: transparent !important; width: 21px; height: 21px; }
+#app-screen .studio-dashboard .kpi-icon-wrapper svg { width: 19px; height: 19px; }
+#app-screen .studio-dashboard .kpi-card-body { gap: 12px; }
+#app-screen .studio-dashboard .kpi-card-label { font-size: 12px; color: #aab7c8; line-height: 1.45; padding-right: 16px; }
+#app-screen .studio-dashboard .kpi-card-value { font: 600 clamp(30px, 3vw, 42px)/1.1 var(--font-heading); letter-spacing: -.02em; color: #f7f7f9; overflow-wrap: anywhere; }
+#app-screen .studio-dashboard .premium-kpi-card[data-dashboard-page='pagamentos'] { background: #eee9df; border-color: #eee9df; }
+#app-screen .studio-dashboard .premium-kpi-card[data-dashboard-page='pagamentos'] .kpi-card-value { color: #1f2a36; }
+#app-screen .studio-dashboard .premium-kpi-card[data-dashboard-page='pagamentos'] .kpi-card-label { color: #4b5867; }
+#app-screen .studio-dashboard .premium-kpi-card[data-dashboard-page='pagamentos'] .kpi-icon-wrapper { color: #785334 !important; }
+#app-screen #kpi-receita-detalhe { font-size: 10px; padding-right: 0; line-height: 1.5; }
+#app-screen .studio-dashboard .premium-kpi-card[data-dashboard-page]:hover { border-color: #a66b40; }
+#app-screen .studio-dashboard .dashboard-layout-grid { grid-template-columns: minmax(0, 1.65fr) minmax(280px, 1fr); gap: 20px; }
+#app-screen .studio-dashboard :is(.premium-chart-card,.premium-sidebar-card) { padding: 23px; background: #131e2c; border-color: #283545; border-radius: 10px; }
+#app-screen .studio-section-label { display: block; color: #9ca9ba; font-size: 10px; font-weight: 500; letter-spacing: .09em; text-transform: uppercase; margin-bottom: 7px; }
+#app-screen .studio-dashboard .card-title-group h3 { font: 600 23px/1.2 var(--font-heading); text-transform: none; letter-spacing: 0; margin-bottom: 6px; }
+#app-screen .studio-dashboard .card-title-group p { font-size: 12px; color: #9daabc; line-height: 1.5; }
+#app-screen .studio-dashboard .chart-content { height: 235px !important; min-height: 235px !important; }
+#app-screen .studio-dashboard .activity-item { padding: 15px 0; gap: 11px; border-color: #273445; }
+#app-screen .studio-dashboard .activity-avatar { border: 1px solid #3d4b5d; background: #1f2c3c; color: #becbdb; width: 34px; height: 34px; font-size: 10px; border-radius: 10px; }
+#app-screen .studio-dashboard .student-name { font-size: 12px; font-weight: 500; }
+#app-screen .studio-dashboard .plan-name { font-size: 11px; color: #9aa9bc; line-height: 1.5; }
+#app-screen .studio-dashboard .activity-time { color: #a5b1c1; font-size: 10px; }
+#app-screen .studio-dashboard #chart-counts { font-size: 12px; color: #bdc8d6; padding-top: 13px; border-top: 1px solid #283545; }
+#app-screen #treinos-alunos-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px !important; }
+#app-screen #treinos-alunos-grid .kpi-card { border: 1px solid #2f3d4f; border-radius: 10px; padding: 22px; background: #142130; gap: 12px; }
+#app-screen #treinos-alunos-grid .kpi-label { font-size: 23px; margin-bottom: 8px; }
+#app-screen #treinos-alunos-grid .kpi-icon { width: 36px; height: 36px; border-radius: 10px; background: #2c302e; padding: 7px; }
+#app-screen .workspace-student-action { border-color: #2f3d4f; margin-top: 16px; padding-top: 14px; font-size: 12px; }
+#app-screen :is(.science-heading,.ff-student-heading,.sessions-header) h2 { font-size: clamp(32px,3.3vw,44px); line-height: 1.12; }
+#app-screen .sessions-page-heading { align-items: center; }
+#app-screen .sessions-summary { border-radius: 10px; background: #172535; border-color: #304254; }
+#app-screen .sessions-workout-option { border-radius: 9px; border-color: #34485e; padding: 20px; background: #182738; }
+#app-screen .progress-panel { border-radius: 12px; background: #131e2c; padding: 25px; border-color: #2b3a4d; }
+#app-screen .progress-metrics { gap: 16px; padding-block: 22px; }
+#app-screen .progress-metrics > div { padding: 16px; border-radius: 8px; background: #1a2a3c; }
+#app-screen .progress-filters { gap: 14px; border-color: #2c3b4e; }
+#app-screen .modal-content { border-radius: 12px; border-color: #3b4a5c; box-shadow: 0 28px 100px #0008; }
+#app-screen .modal-header { border-color: #2f3d4e; }
+@media(min-width:1500px) { #app-screen .studio-dashboard .dashboard-editorial { grid-template-columns: minmax(0,1fr) 320px; } }
+@media(max-width:1100px) { #app-screen .studio-dashboard .dashboard-editorial { grid-template-columns: minmax(0,1fr) 210px; gap: 24px; } #app-screen .studio-dashboard .kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } #app-screen #treinos-alunos-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media(max-width:900px) { #app-screen .studio-dashboard .dashboard-layout-grid { grid-template-columns: 1fr; } }
+@media(max-width:768px) { #app-screen .page-content { padding: 24px 20px 40px; } #app-screen .topbar { padding-inline: 20px; } #app-screen .studio-dashboard .dashboard-editorial { grid-template-columns: 1fr; gap: 0; } #app-screen .studio-dashboard .dashboard-editorial-photo { display: none; } #app-screen .studio-dashboard .premium-kpi-card { padding: 16px; } #app-screen .admin-page-header { align-items: start; } }
+@media(max-width:520px) { #app-screen .studio-dashboard .kpi-grid { gap: 10px; } #app-screen .studio-dashboard .kpi-card-value { font-size: 30px; } #app-screen .studio-dashboard .kpi-card-label { font-size: 11px; } #app-screen .studio-dashboard .kpi-icon-wrapper { display: none; } #app-screen .studio-dashboard :is(.premium-chart-card,.premium-sidebar-card) { padding: 18px; } #app-screen #treinos-alunos-grid { grid-template-columns: 1fr; } #app-screen .progress-metrics { grid-template-columns: 1fr; } }
+@media print { #app-screen { --sidebar-width: 0px; background: white; } #app-screen .page-content { padding: 0; max-width: none; } #app-screen .table th, #app-screen .table td { color: black; } }

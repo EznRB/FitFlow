@@ -272,19 +272,19 @@ const App = {
     // Mapeamento de HTML para cada "View".
     const pageTemplates = {
       dashboard: `
-        <div class="premium-dashboard">
+        <div class="premium-dashboard studio-dashboard">
           
           <section class="dashboard-editorial" aria-labelledby="dashboard-editorial-title">
             <div class="dashboard-editorial-copy">
-              <span class="workspace-kicker">FitFlow / gestão da academia</span>
-              <h2 id="dashboard-editorial-title">Sua academia.<br><em>Em movimento.</em></h2>
-              <p>Alunos, presença e recebimentos: um olhar sobre o que acontece na sua academia.</p>
+              <span class="workspace-kicker">Seu centro de operações</span>
+              <h2 id="dashboard-editorial-title">A academia, em perspectiva.</h2>
+              <p>Acompanhe as pessoas, o movimento e os recebimentos. Tudo no seu ritmo.</p>
               <div class="dashboard-editorial-actions">
-                <button type="button" class="btn btn-primary" data-dashboard-page="alunos">Acompanhar alunos <i data-lucide="arrow-up-right" aria-hidden="true"></i></button>
+                <button type="button" class="btn btn-primary" data-dashboard-page="alunos">Gerenciar alunos <i data-lucide="arrow-up-right" aria-hidden="true"></i></button>
                 <button type="button" class="btn btn-secondary" data-dashboard-page="treinos">Ver fichas de treino</button>
               </div>
             </div>
-            <figure class="dashboard-editorial-photo"><img src="/img/login-gym.webp" alt="" width="800" height="1200"><figcaption>Treino. Ciência. Constância.<small>Imagem ilustrativa</small></figcaption></figure>
+            <figure class="dashboard-editorial-photo"><img src="/img/login-gym.webp" alt="" width="800" height="1200"><figcaption>O espaço onde tudo acontece.<small>Imagem ilustrativa</small></figcaption></figure>
           </section>
           
           <!-- KPI Grid -->
@@ -350,6 +350,7 @@ const App = {
             <div class="premium-chart-card">
               <div class="card-header">
                 <div class="card-title-group">
+                  <span class="studio-section-label">01 / Movimento</span>
                   <h3>Frequência registrada</h3>
                   <p>Check-ins válidos por dia · últimos 7 dias</p>
                 </div>
@@ -372,6 +373,7 @@ const App = {
             <div class="premium-sidebar-card">
               <div class="card-header" style="margin-bottom: var(--space-4);">
                 <div class="card-title-group">
+                  <span class="studio-section-label">02 / Pessoas</span>
                   <h3>Atividade recente</h3>
                   <p>Presenças e matrículas registradas</p>
                 </div>
@@ -387,7 +389,8 @@ const App = {
           <div class="premium-chart-card">
               <div class="card-header">
                 <div class="card-title-group">
-                  <h3>Pagamentos Recentes</h3>
+                  <span class="studio-section-label">03 / Financeiro</span>
+                  <h3>Recebimentos recentes</h3>
                   <p>Últimas transações confirmadas no sistema</p>
                 </div>
                 <button type="button" class="btn btn-ghost btn-sm" data-dashboard-page="pagamentos">Ver todos</button>
