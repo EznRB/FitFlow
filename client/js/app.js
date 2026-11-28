@@ -904,8 +904,8 @@ const DashboardView = {
         receitaEl.textContent = new Intl.NumberFormat('pt-BR', {
           style: 'currency',
           currency: 'BRL',
-          maximumFractionDigits: 1,
-          notation: 'compact'
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
         }).format(stats.receitaEstimada);
       }
       const financialDetail = document.getElementById('kpi-receita-detalhe');
@@ -1089,7 +1089,7 @@ const DashboardView = {
             <div class="activity-avatar" style="color: var(--accent-400); border-color: rgba(34, 197, 94, 0.2);">${FitFlowSecurity.escapeHtml(initials)}</div>
             <div class="activity-info">
               <span class="student-name">${FitFlowSecurity.escapeHtml(pag.nome)}</span>
-              <span class="plan-name">${FitFlowSecurity.escapeHtml(pag.descricao || 'Mensalidade')}</span>
+              <span class="plan-name">${FitFlowSecurity.escapeHtml(`Pagamento de ${valor}`)}</span>
             </div>
             <div class="activity-status-group">
               <span class="student-name" style="color: var(--accent-400); font-size: 0.9rem;">+ ${valor}</span>
