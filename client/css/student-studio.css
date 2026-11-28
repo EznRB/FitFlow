@@ -19,7 +19,7 @@
 #app-screen .student-studio .student-studio-workout { position: relative; min-height: 285px; padding: 30px 32px; border-top: 3px solid #f38a3a; background: #192638; }
 #app-screen .student-studio-workout-heading { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding-bottom: 23px; border-bottom: 1px solid var(--studio-border); margin-bottom: 25px; }
 #app-screen .student-studio .student-studio-workout-heading h3 { color: var(--studio-muted); font-size: 12px; font-weight: 500; margin: 0; }
-#app-screen .student-studio .student-studio-workout h4 { color: #f5f1e9; font: 600 clamp(28px, 3vw, 40px)/1.1 var(--font-heading); margin: 0 0 14px; letter-spacing: -.02em; overflow-wrap: anywhere; }
+#app-screen .student-studio .student-studio-workout h4 { color: #f5f1e9; font: 600 clamp(28px, 3vw, 36px)/1.15 var(--font-heading); margin: 0 0 14px; letter-spacing: -.02em; overflow-wrap: anywhere; text-transform: none; }
 #app-screen .student-studio .student-studio-workout p { max-width: 58ch; color: #b7c2d2; font-size: 14px; line-height: 1.65; }
 #app-screen .student-studio .ff-student-detail { color: #c6d0dd; font-size: 12px; margin: 20px 0 24px; }
 #app-screen .student-studio .btn { font-size: 13px; box-shadow: none; min-height: 42px; }
@@ -49,4 +49,5 @@
 #app-screen .student-studio button:focus-visible { outline: 2px solid #ffb574; outline-offset: 4px; }
 @media (max-width: 1180px) { #app-screen .student-studio-session { flex-wrap: wrap; } #app-screen .student-studio-session .btn { margin-left: 64px; } }
 @media (max-width: 900px) { #app-screen .student-studio-layout { grid-template-columns: minmax(0, 1fr); } #app-screen .student-studio-aside { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { #app-screen .student-studio .ff-student-stat, #app-screen .student-studio .ff-student-stat:first-child { padding: 14px 12px; gap: 8px; } #app-screen .student-studio .ff-student-stat strong { font-size: 22px; } }
 @media (max-width: 580px) { #app-screen .student-studio .student-studio-metrics { grid-template-columns: 1fr; } #app-screen .student-studio .ff-student-stat, #app-screen .student-studio .ff-student-stat:first-child { padding: 14px 4px; } #app-screen .student-studio .ff-student-stat + .ff-student-stat { border-left: 0; border-top: 1px solid var(--studio-border); } #app-screen .student-studio-aside { grid-template-columns: minmax(0, 1fr); } #app-screen .student-studio .student-studio-workout { padding: 23px; } #app-screen .student-studio-session-icon { display: none; } #app-screen .student-studio-session .btn { margin-left: 0; } }
