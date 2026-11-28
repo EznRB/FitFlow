@@ -2,6 +2,8 @@
 
 ## Estado vigente — 28/11/2026
 
+**Nova rodada visual após o feedback do usuário:** [redesign do workspace e painel do aluno](REDESIGN_WEB_2026_11_28.md), PR 34 integrada em `b0d63c9`. Navegação, painel operacional, tabelas e hierarquia da área do aluno revistos, preservando a identidade e as ações existentes. CI com 1.015 aprovados, zero falhas e um ignorado; produção READY, cinco arquivos públicos iguais ao Git e saúde/banco aprovados. A aprovação estética do proprietário continua pendente; a versão anterior não deve ser tratada como visual aprovado.
+
 [Revisão web de 28/11](REVISAO_WEB_2026_11_28.md): jornadas verificadas, publicação e limites da versão para revisão do usuário.
 
 A versão para teste já está publicada: PR 32, merge `1593ef8`, CI com 1.015 aprovados, zero falhas e um ignorado; produção READY, saúde e banco aprovados. O navegador confirmou R$ 129,90 no indicador, descrição e selo após a correção monetária e restaurou a sessão do aluno ao recarregar. Próximo passo: teste do usuário com versão/logins; prévia de impressão ainda sem prova nesta rodada.
