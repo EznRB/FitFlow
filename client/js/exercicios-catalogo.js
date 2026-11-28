@@ -30,6 +30,26 @@ const ExerciciosCatalogoView = {
     } catch { return null; }
   },
 
+  renderizarMidia(ex, detail = false) {
+    const image = this.urlSegura(ex.imagem_url);
+    return `<div class="catalog-media ${detail ? 'catalog-media-detail' : ''} ${image ? 'has-image' : 'without-image'}">
+      ${image ? `<img src="${this.escapar(image)}" alt="${this.escapar(ex.nome)}" loading="lazy" referrerpolicy="no-referrer">` : ''}
+      <div class="catalog-media-fallback" ${image ? 'hidden' : ''}><i data-lucide="dumbbell" aria-hidden="true"></i><span>${image ? 'Imagem indisponível' : 'Referência textual'}</span><small>${image ? 'Consulte a descrição do movimento' : 'A fonte não fornece uma imagem'}</small></div></div>`;
+  },
+  observarMidia(container) {
+    if (!container?.querySelectorAll) return;
+    container.querySelectorAll('.catalog-media img').forEach(image => {
+      const fail = () => {
+        image.hidden = true;
+        image.parentElement?.classList.add('without-image');
+        const fallback = image.parentElement?.querySelector('.catalog-media-fallback');
+        if (fallback) fallback.hidden = false;
+      };
+      image.addEventListener('error', fail, { once: true });
+      if (image.complete && image.naturalWidth === 0) fail();
+    });
+  },
+
   grupos: ['Peito', 'Costas', 'Pernas', 'Ombros', 'Bíceps', 'Tríceps', 'Abdômen', 'Glúteos', 'Antebraço',
     'Panturrilhas', 'Braços', 'Cardio', 'Funcional', 'Múltiplos', 'Outros', 'Não informado'],
 
@@ -108,6 +128,7 @@ const ExerciciosCatalogoView = {
     bind('filtro-status-exercicio', 'change', () => this.carregarExercicios());
     bind('filtro-nome-exercicio', 'input', () => this.aplicarFiltros());
     bind('filtro-idioma-exercicio', 'change', () => this.aplicarFiltros());
+    bind('filtro-midia-exercicio', 'change', () => this.aplicarFiltros());
     bind('catalog-prev', 'click', () => this.mudarPagina(-1));
     bind('catalog-next', 'click', () => this.mudarPagina(1));
   },
@@ -139,7 +160,7 @@ const ExerciciosCatalogoView = {
     }
   },
   controlesConsulta(ready) {
-    for (const id of ['filtro-nome-exercicio', 'filtro-idioma-exercicio']) { const node = document.getElementById(id); if (node) node.disabled = !ready; }
+    for (const id of ['filtro-nome-exercicio', 'filtro-idioma-exercicio', 'filtro-midia-exercicio']) { const node = document.getElementById(id); if (node) node.disabled = !ready; }
     if (!ready) {
       for (const id of ['catalog-prev', 'catalog-next']) { const node = document.getElementById(id); if (node) node.disabled = true; }
       const count = document.getElementById('catalog-count'), page = document.getElementById('catalog-page');
@@ -170,8 +191,10 @@ const ExerciciosCatalogoView = {
     if (!this.atual(this.cacheContext)) return;
     const term = this.normalizar(document.getElementById('filtro-nome-exercicio')?.value);
     const locale = document.getElementById('filtro-idioma-exercicio')?.value || '';
+    const media = document.getElementById('filtro-midia-exercicio')?.value || '';
     const filtered = this.dados.filter(ex => this.idValido(ex.id) && this.normalizar(ex.nome).includes(term)
-      && (!locale || (locale === 'local' ? ex.source !== 'wger' : ex.source === 'wger' && ex.locale === locale)));
+      && (!locale || (locale === 'local' ? ex.source !== 'wger' : ex.source === 'wger' && ex.locale === locale))
+      && (!media || (media === 'image' ? !!this.urlSegura(ex.imagem_url) : !this.urlSegura(ex.imagem_url))));
     const pages = Math.max(1, Math.ceil(filtered.length / this.pageSize)); this.page = Math.max(1, Math.min(pages, this.page));
     const start = (this.page - 1) * this.pageSize, shown = filtered.slice(start, start + this.pageSize);
     this.renderizarTabela(shown);
@@ -195,7 +218,7 @@ const ExerciciosCatalogoView = {
     }
     tbody.innerHTML = rows.map(ex => `<tr class="catalog-row" role="row">
       <td role="cell" class="catalog-main-cell"><div class="catalog-entry">
-        <div class="catalog-thumbnail">${this.urlSegura(ex.imagem_url) ? `<img src="${this.escapar(this.urlSegura(ex.imagem_url))}" alt="${this.escapar(ex.nome)}" loading="lazy" referrerpolicy="no-referrer">` : '<i data-lucide="dumbbell" aria-hidden="true"></i>'}</div>
+        <div class="catalog-thumbnail">${this.renderizarMidia(ex)}</div>
         <div class="catalog-entry-copy"><button type="button" class="catalog-name" data-action="detalhes" data-id="${ex.id}">${this.escapar(ex.nome)}</button>
           <p class="catalog-excerpt">${ex.instrucoes ? this.escapar(ex.instrucoes) : 'Descrição não informada pela fonte.'}</p>
           ${this.renderizarFonte(ex)}</div></div></td>
@@ -211,6 +234,7 @@ const ExerciciosCatalogoView = {
       else if (button.dataset.action === 'editar') this.abrirModalEditar(ex.id);
       else if (button.dataset.action === 'desativar') this.confirmarDesativar(ex.id, ex.nome);
     };
+    this.observarMidia(tbody);
     if (window.lucide) lucide.createIcons({ nodes: [tbody] });
   },
   abrirDetalhes(id) {
@@ -220,10 +244,12 @@ const ExerciciosCatalogoView = {
     const image = this.urlSegura(ex.imagem_url), imported = ex.source === 'wger';
     Modal.open('Biblioteca de movimento', `<article id="catalog-detail" class="catalog-detail">
       <div class="catalog-detail-heading"><span class="workspace-kicker">${imported ? 'Referência wger' : 'Cadastro da academia'}</span><h3>${this.escapar(ex.nome)}</h3><span class="badge badge-info">${this.escapar(ex.grupo_muscular)}</span></div>
-      ${image ? `<figure><img src="${this.escapar(image)}" alt="${this.escapar(ex.nome)}" referrerpolicy="no-referrer"><figcaption>Imagem do cadastro. Autoria e licença disponíveis nos créditos abaixo quando informadas.</figcaption></figure>` : '<p class="catalog-no-image">Sem imagem cadastrada para este exercício.</p>'}
+      <figure>${this.renderizarMidia(ex, true)}<figcaption>${image ? 'Imagem do cadastro. Autoria e licença disponíveis nos créditos abaixo quando informadas.' : 'Sem imagem cadastrada para este exercício.'}</figcaption></figure>
       <section><h4>Descrição ${imported && !ex.curated ? 'da fonte' : 'do cadastro'}</h4><p class="catalog-description">${this.escapar(ex.instrucoes || 'Descrição não informada.')}</p></section>
       <p class="catalog-evidence-note">Esta descrição não foi validada como recomendação científica pelo FitFlow. Consulte o profissional responsável para seleção, técnica e prescrição. As evidências revisadas do sistema estão em Fundamentos.</p>
       <section class="catalog-credits"><h4>Origem e créditos</h4>${this.renderizarFonte(ex)}</section></article>`, [{ text: 'Fechar', class: 'btn-secondary', action: () => Modal.close() }]);
+    this.observarMidia(document.getElementById('catalog-detail'));
+    if (window.lucide) lucide.createIcons();
   },
   formulario(ex = null) {
     return `<form id="form-exercicio" class="management-form">

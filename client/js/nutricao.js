@@ -14,9 +14,10 @@ const NutricaoView = {
     ++this.renderGeneration;
     const accountUser = typeof Auth !== 'undefined' ? Auth.user : null;
     container.innerHTML = `
-      <section class="science-page">
+      <section class="science-page nutrition-studio">
         <header class="science-heading"><span class="science-kicker">Seu acompanhamento / Nutrição</span><h2>Nutrição e macros<span class="science-heading-dot">.</span></h2>
           <p>Entenda sua estimativa de energia e como ela se distribui entre os macronutrientes.</p><span class="science-meta">Equações publicadas · Cálculo local · Sem envio de medidas à IA</span></header>
+        <div class="nutrition-journey" aria-label="Como funciona a simulação"><div><span>01</span><strong>Informe seus dados</strong><small>Equação e medidas</small></div><div><span>02</span><strong>Explore a estimativa</strong><small>Energia e macronutrientes</small></div><div><span>03</span><strong>Acompanhe com contexto</strong><small>Parâmetros e referências</small></div></div>
         <div class="science-layout">
           <form id="nutrition-form" class="science-card">
             <div class="science-section-header"><span class="science-section-index">01</span><div><h3>Comece pelos seus dados</h3><p>Usamos as unidades abaixo para calcular o gasto em repouso.</p></div></div>
