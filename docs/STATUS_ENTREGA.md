@@ -2,9 +2,13 @@
 
 ## Estado vigente — 28/11/2026
 
-**Revisão web em curso; versão final ainda não declarada pronta.** O usuário definiu entrega somente do aplicativo web, com referência atual de prazo na **quarta-feira, 02/12/2026**. Próxima sequência: revisar e corrigir falhas web, fornecer versão e logins para seu teste e preparar a apresentação somente depois desse teste. O relatório acadêmico permanece no outro chat.
+[Revisão web de 28/11](REVISAO_WEB_2026_11_28.md): jornadas verificadas, publicação e limites da versão para revisão do usuário.
 
-Validação em celular físico, rotação Groq e auditoria isolada foram dispensadas pelo usuário como gates desta entrega. Essas atividades não passam a constar como realizadas; não há certificação de segurança integral e segredos continuam proibidos no Git. Permanecem a revisão das jornadas web, as verificações pertinentes às correções e o teste do usuário. A publicação e os resultados descritos abaixo são os marcos anteriores registrados, sem nova validação de implantação nesta atualização documental.
+A versão para teste já está publicada: PR 32, merge `1593ef8`, CI com 1.015 aprovados, zero falhas e um ignorado; produção READY, saúde e banco aprovados. O navegador confirmou R$ 129,90 no indicador, descrição e selo após a correção monetária e restaurou a sessão do aluno ao recarregar. Próximo passo: teste do usuário com versão/logins; prévia de impressão ainda sem prova nesta rodada.
+
+**Versão web publicada para teste do usuário; encerramento depende dessa revisão.** O usuário definiu entrega somente do aplicativo web, com referência atual de prazo na **quarta-feira, 02/12/2026**. Próxima sequência: revisar e corrigir falhas web, fornecer versão e logins para seu teste e preparar a apresentação somente depois desse teste. O relatório acadêmico permanece no outro chat.
+
+Validação em celular físico, rotação Groq e auditoria isolada foram dispensadas pelo usuário como gates desta entrega. Essas atividades não passam a constar como realizadas; não há certificação de segurança integral e segredos continuam proibidos no Git. Permanecem a revisão das jornadas web, as verificações pertinentes às correções e o teste do usuário. A rodada de 28/11 conferiu publicação, saúde/banco, app.js e os três perfis; os parágrafos posteriores preservam os marcos anteriores.
 
 ## Estado anterior — histórico preservado
 
