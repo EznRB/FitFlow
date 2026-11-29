@@ -18,3 +18,18 @@
 :is(#app-screen,#modal-body) .catalog-group .badge{color:#245287;background:#e5eef8}
 :is(#app-screen,#modal-body) .catalog-status .badge-success{color:#216246;background:#e0f0e8}
 :is(#app-screen,#modal-body) .catalog-status .badge-secondary{color:#4c5b6c;background:#e9edf2}
+/* The library belongs to the same navy workspace; only source illustrations use a light canvas. */
+#app-screen .catalog-discovery,#app-screen .catalog-library{background:#152131;border-color:#344358;color:#dbe3ed}
+#app-screen .catalog-discovery{border-top-color:#ed853e}
+#app-screen .catalog-discovery-intro h3,#app-screen .catalog-name{color:#f0f3f7}
+#app-screen .catalog-discovery-intro p,#app-screen .catalog-media-note,#app-screen .catalog-toolbar label,#app-screen .catalog-excerpt,#app-screen .catalog-entry-copy details summary,#app-screen .catalog-entry-copy small{color:#afbdce}
+#app-screen .catalog-toolbar input,#app-screen .catalog-toolbar select{background:#0f1926;border-color:#44546a;color:#e7edf4}
+#app-screen .catalog-table thead{background:#1d2c3e}
+#app-screen .catalog-table th{color:#b8c6d6}
+#app-screen .catalog-table tbody tr:hover{background:#203247}
+#app-screen .catalog-entry-copy details[open]{background:#213247;color:#dbe3ed}
+#app-screen .catalog-actions .btn{color:#bacbdd}
+#app-screen .catalog-actions .btn:hover{background:#34485e;color:#fff}
+#app-screen .catalog-group .badge{background:#253f5d;color:#c2ddfb}
+#app-screen .catalog-status .badge-success{background:#203f37;color:#a8e4c8}
+#app-screen .catalog-status .badge-secondary{background:#344154;color:#d1dae6}

@@ -17,19 +17,20 @@ const NutricaoView = {
       <section class="science-page nutrition-studio">
         <header class="science-heading"><span class="science-kicker">Seu acompanhamento / Nutrição</span><h2>Nutrição e macros<span class="science-heading-dot">.</span></h2>
           <p>Entenda sua estimativa de energia e como ela se distribui entre os macronutrientes.</p><span class="science-meta">Equações publicadas · Cálculo local · Sem envio de medidas à IA</span></header>
-        <div class="nutrition-journey" aria-label="Como funciona a simulação"><div><span>01</span><strong>Informe seus dados</strong><small>Equação e medidas</small></div><div><span>02</span><strong>Explore a estimativa</strong><small>Energia e macronutrientes</small></div><div><span>03</span><strong>Acompanhe com contexto</strong><small>Parâmetros e referências</small></div></div>
+        <div class="nutrition-journey" aria-label="Como funciona a simulação"><div><span>01</span><strong>Preencha e confira</strong><small>Medidas e hipóteses do cálculo</small></div><div><span>02</span><strong>Calcule a estimativa</strong><small>Energia diária e macros</small></div><div><span>03</span><strong>Salve se quiser</strong><small>Somente após calcular</small></div></div>
         <div class="science-layout">
           <form id="nutrition-form" class="science-card">
             <div class="science-section-header"><span class="science-section-index">01</span><div><h3>Comece pelos seus dados</h3><p>Usamos as unidades abaixo para calcular o gasto em repouso.</p></div></div>
             <div class="science-fields">
-              <label class="science-wide">Equação<select name="formula"><option value="mifflin">Mifflin–St Jeor (1990)</option><option value="harris">Harris–Benedict revisada (1984)</option></select></label>
               <label class="science-wide">Coeficiente por sexo da equação<select name="sex" required><option value="">Selecione o coeficiente do estudo</option><option value="male">Masculino</option><option value="female">Feminino</option></select></label>
               <label>Peso (kg)<input name="weightKg" type="number" step="0.1" min="30" max="300" placeholder="80" required></label>
               <label>Altura (cm)<input name="heightCm" type="number" step="0.1" min="120" max="230" placeholder="180" required></label>
               <label>Idade (anos)<input name="age" type="number" min="19" max="78" step="1" placeholder="30" required></label>
+              <label>Equação<select name="formula"><option value="mifflin">Mifflin–St Jeor (1990)</option><option value="harris">Harris–Benedict revisada (1984)</option></select></label>
             </div>
             <!-- Ajustes ficam próximos do cálculo e acessíveis sem dominar a primeira leitura. -->
-            <details class="science-advanced"><summary>Ajustes de atividade e macronutrientes <span>Opcional</span></summary><p class="science-note">Valores iniciais: atividade 1,5 · ajuste 0% · proteína 1,6 g/kg · gordura 25%. São hipóteses editáveis, não recomendações individuais.</p><div class="science-fields">
+            <div class="nutrition-scenario-summary"><strong>Confira as hipóteses antes de calcular</strong><p>Atividade, ajuste de energia, proteína e gordura determinam seu cenário. Os valores abaixo são editáveis e não representam uma recomendação individual.</p></div>
+            <details class="science-advanced" open><summary>Ajustes de atividade e macronutrientes <span>Revisar parâmetros</span></summary><p class="science-note">Os valores abaixo determinam o cenário calculado. Nenhuma atividade é inferida dos seus dias de treino.</p><div class="science-fields">
               <label>Fator de atividade<input name="activityFactor" type="number" step="0.05" min="1.2" max="2.4" value="1.5" required></label>
               <label>Ajuste de energia (%)<input name="adjustmentPercent" type="number" step="1" min="-20" max="15" value="0" required></label>
               <label>Proteína (g/kg/dia)<input name="proteinPerKg" type="number" step="0.1" min="1.2" max="2.2" value="1.6" required></label>
@@ -39,16 +40,16 @@ const NutricaoView = {
             <p class="science-error" id="nutrition-error" role="alert"></p>
             <div class="science-actions"><button class="btn btn-primary" type="submit">Calcular estimativa</button><button class="btn btn-secondary" type="reset">Limpar dados</button></div>
           </form>
-          <section class="science-card science-result" aria-live="polite" aria-atomic="true" id="nutrition-result"><span class="science-kicker">Seu resultado</span><h3>Uma estimativa.<br>Um ponto de partida.</h3><p>Preencha os dados ao lado para ver energia, macronutrientes e cada etapa do cálculo.</p><div class="science-empty-metrics"><span>Energia diária</span><strong>Aguardando cálculo</strong><span>Proteína · Carboidrato · Gordura</span></div><p class="science-note">Nenhum dado corporal é salvo automaticamente. Uma estimativa não substitui avaliação individual.</p></section>
+          <section class="science-card science-result" aria-live="polite" aria-atomic="true" id="nutrition-result"><span class="science-kicker">02 / Resultado da simulação</span><h3>Uma estimativa.<br>Um ponto de partida.</h3><p>Preencha os dados ao lado para ver energia, macronutrientes e cada etapa do cálculo.</p><div class="science-empty-metrics"><span>Energia diária</span><strong>Aguardando cálculo</strong><span>Proteína · Carboidrato · Gordura</span></div><p class="science-note">Nenhum dado corporal é salvo automaticamente. Uma estimativa não substitui avaliação individual.</p></section>
         </div>
-        ${accountUser ? `<section class="science-card" id="nutrition-account"><div class="science-section-header"><span class="science-section-index">02</span><div><h3>Sua simulação, na sua conta</h3><p>Opcional: recupere seus parâmetros em outro dispositivo.</p></div></div>
+        ${accountUser ? `<section class="science-card" id="nutrition-account"><div class="science-section-header"><span class="science-section-index">03</span><div><h3>Sua simulação, na sua conta</h3><p>Opcional: recupere seus parâmetros em outro dispositivo.</p></div></div>
           <p class="science-note">Ao clicar em salvar, serão guardados peso, altura, idade, coeficiente por sexo, equação, fator de atividade, ajuste de energia, proteína em g/kg e percentual de gordura. Esses dados ficam na sua conta e não são enviados à IA. Salvar uma nova simulação substitui a anterior.</p>
           <p class="science-note" id="nutrition-save-summary">Calcule uma estimativa válida antes de salvar.</p>
           <div class="science-actions"><button class="btn btn-primary" type="button" id="nutrition-save" disabled>Salvar simulação na minha conta</button><button class="btn btn-secondary" type="button" id="nutrition-restore">Recuperar simulação salva</button><button class="btn btn-secondary" type="button" id="nutrition-delete">Excluir simulação salva</button></div>
           <p class="science-note" id="nutrition-account-status" role="status" aria-live="polite"></p>
           <div class="nutrition-review science-advanced" id="nutrition-review" hidden><h4>Confira antes de continuar</h4><p class="science-note" id="nutrition-review-summary"></p><label class="science-check"><input id="nutrition-review-ack" type="checkbox"><span>Conferi os dados salvos e quero continuar, ciente de que o envio anterior ainda pode terminar e alterar a simulação.</span></label><button class="btn btn-secondary" type="button" id="nutrition-review-confirm" disabled>Continuar após conferir</button></div>
         </section>` : ''}
-        <section class="science-method"><div class="science-section-header"><span class="science-section-index">${accountUser ? '03' : '02'}</span><div><h3>Entenda o método</h3><p>O que essas contas mostram — e quais são seus limites.</p></div></div>
+        <section class="science-method"><div class="science-section-header"><span class="science-section-index" aria-hidden="true">↗</span><div><h3>Entenda o método</h3><p>O que essas contas mostram — e quais são seus limites.</p></div></div>
           <p>Gasto em repouso × fator de atividade aproxima o gasto total. A <a href="https://www.fao.org/4/y5686e/y5686e07.htm" target="_blank" rel="noopener noreferrer">FAO descreve PAL em relação ao gasto basal</a>; o uso com uma equação de repouso é uma aproximação. Acompanhe tendências e calibre com um profissional.</p>
           <p>Proteína: 1,6 g/kg/dia é uma referência de meta-análise em adultos saudáveis que fazem treino resistido, com incerteza e variação individual. Não é uma dose ideal universal. Gordura: a faixa populacional adulta de referência é 20–35% da energia. Carboidrato ocupa a energia restante.</p>
           <div id="nutrition-sources" class="science-sources"></div>
@@ -293,7 +294,7 @@ const NutricaoView = {
       : input.sex === 'male'
         ? '88,362 + 13,397 × peso + 4,799 × altura − 5,677 × idade'
         : '447,593 + 9,247 × peso + 3,098 × altura − 4,330 × idade';
-    container.innerHTML = `<span class="science-kicker">Seu resultado · Estimativa</span><h3>Energia e macronutrientes</h3>
+    container.innerHTML = `<span class="science-kicker">02 / Resultado · Estimativa</span><h3>Energia e macronutrientes</h3>
       <div class="science-total">${format(result.targetKcal)} <span>kcal/dia no cenário</span></div>
       <div class="science-macros"><div><strong>${format(result.proteinG)} g</strong><span>Proteína</span></div><div><strong>${format(result.carbsG)} g</strong><span>Carboidrato</span></div><div><strong>${format(result.fatG)} g</strong><span>Gordura</span></div></div>
       <ol class="science-steps"><li>Repouso: ${format(result.restingKcal)} kcal/dia.</li><li>Gasto total aproximado: ${format(result.estimatedTotalKcal)} kcal/dia.</li><li>Cenário após ajuste selecionado: ${format(result.targetKcal)} kcal/dia.</li><li>Proteína e carboidrato: 4 kcal/g. Gordura: 9 kcal/g.</li></ol>

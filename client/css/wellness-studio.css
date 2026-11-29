@@ -1,5 +1,14 @@
 /* Nutrition is a calculation desk; training fundamentals is a conversation notebook.
    No fabricated charts, data or scientific claims are used as decoration. */
+.nutrition-studio .nutrition-scenario-summary{padding:16px 18px;margin:22px 0 12px;border-left:3px solid #e78a46;background:#213044;border-radius:0 6px 6px 0}
+.nutrition-studio .nutrition-scenario-summary strong{font-size:13px;color:#f1c4a3}.nutrition-studio .nutrition-scenario-summary p{margin:7px 0 0;font-size:12px}
+.nutrition-studio #nutrition-form{background:#152131!important;border:1px solid #344358!important;border-radius:10px;padding:24px!important}
+.nutrition-studio .science-advanced{background:#101b29;border:1px solid #344358;border-radius:7px;padding:16px;margin:14px 0 22px}
+.nutrition-studio .science-advanced summary{font-size:13px;font-weight:600;color:#e1e8f0}
+.nutrition-studio .science-actions button[type=submit]{flex:1;min-width:180px}
+.nutrition-studio #nutrition-account{background:#152131!important;border:1px solid #344358!important;border-radius:10px!important;padding:24px!important;margin-top:6px}
+.nutrition-studio #nutrition-account .science-actions .btn{font-size:12px}
+.nutrition-studio .science-method{margin-top:24px;border-top:1px solid #344358!important;padding-top:24px!important}
 .nutrition-studio, .ia-page { max-width:1280px; }
 .nutrition-studio .science-heading, .ia-page .science-heading { padding:8px 0 24px; margin-bottom:24px; }
 .nutrition-studio .science-heading h2, .ia-page .science-heading h2 { font-family:var(--font-heading); font-weight:600; font-size:clamp(32px,3.5vw,46px); line-height:1.08; letter-spacing:-.025em; }
@@ -59,6 +68,9 @@
   .nutrition-studio #nutrition-form { padding-right:0; }
   .nutrition-studio .science-result { position:static; }
   .ia-studio-layout { grid-template-columns:1fr; }
+  .ia-page .ia-workspace { order:0; }
+  .ia-page .ia-field-guide { order:1; }
+  .ia-page .ia-thread { min-height:240px; }
   .ia-field-guide { border-bottom:1px solid var(--border-color); padding:0 0 18px; }
   .ia-field-guide h3 { font-size:25px; margin:10px 0; }
   .ia-field-guide h3 br { display:none; }
