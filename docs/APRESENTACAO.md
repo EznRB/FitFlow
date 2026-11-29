@@ -1,5 +1,9 @@
 # Apresentação do FitFlow — 13/10/2026
 
+> Documento histórico. Para a entrega web atual e apresentação individual de
+> 20–30 minutos, use [Plano da apresentação](PLANO_APRESENTACAO_WEB.md).
+> Credenciais, prazos e pendências abaixo não representam automaticamente o estado atual.
+
 ## Aplicações publicadas
 
 - [FitFlow: sistema](https://fit-flow-indol.vercel.app/)
