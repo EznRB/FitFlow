@@ -68,6 +68,9 @@
   .nutrition-studio #nutrition-form { padding-right:0; }
   .nutrition-studio .science-result { position:static; }
   .ia-studio-layout { grid-template-columns:1fr; }
+  .ia-page .ia-workspace { order:0; }
+  .ia-page .ia-field-guide { order:1; }
+  .ia-page .ia-thread { min-height:240px; }
   .ia-field-guide { border-bottom:1px solid var(--border-color); padding:0 0 18px; }
   .ia-field-guide h3 { font-size:25px; margin:10px 0; }
   .ia-field-guide h3 br { display:none; }
