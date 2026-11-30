@@ -1,10 +1,32 @@
+<div align="center">
+
 # FitFlow Caraguá
+
+**Gestão de academia. Treinamento com histórico. Decisões com evidências.**
+
+[![Verificação](https://github.com/EznRB/FitFlow/actions/workflows/main.yml/badge.svg)](https://github.com/EznRB/FitFlow/actions/workflows/main.yml)
+![Node.js 24](https://img.shields.io/badge/Node.js-24-339933?logo=nodedotjs&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Neon-4169E1?logo=postgresql&logoColor=white)
+![Entrega web](https://img.shields.io/badge/Entrega-Web-F97316)
+
+[**Acessar aplicativo**](https://fit-flow-indol.vercel.app/) · [Conhecer o projeto](https://fitflow-lp.vercel.app/) · [Documentação](docs/README.md)
+
+</div>
 
 Projeto acadêmico de gestão de academia com áreas de administrador, instrutor e aluno. Interface em português, identidade laranja/navy e Barlow; planejamento, execução e histórico de treino têm apresentações próprias.
 
 [Abrir o aplicativo](https://fit-flow-indol.vercel.app/) · [Landing](https://fitflow-lp.vercel.app/) · [Estado da entrega](docs/STATUS_ENTREGA.md) · [Auditoria de requisitos](docs/REVISAO_FINAL.md)
 
-![Painel demonstrativo do FitFlow publicado em 12/10/2026](docs/evidence/66-dashboard-workspace-vercel.png)
+## Endereços públicos e ambiente da demonstração
+
+- **Entrada principal para apresentação:** [fitflow-lp.vercel.app](https://fitflow-lp.vercel.app/), com Sobre, Contato e acesso ao sistema.
+- **Aplicativo com login e banco:** [fit-flow-indol.vercel.app](https://fit-flow-indol.vercel.app/).
+- **Ambiente:** demonstração acadêmica com dados fictícios, hospedada no ambiente técnico **Production** da Vercel; não representa uma operação comercial validada. Uso subdomínios da plataforma, sem domínio próprio registrado.
+- **Limitações:** a disponibilidade depende das quotas e da operação dos serviços. O compute Neon pode suspender por inatividade e reativar na próxima consulta, com espera no primeiro acesso; isso não apaga o banco. Não há um prazo de expiração em dias confirmado para esta demonstração.
+
+Os links acima são os endereços estáveis da demonstração, em vez de URLs temporárias de cada deploy. Acessos individuais são compartilhados em arquivo privado, sem senhas no repositório.
+
+![Painel do FitFlow — captura da versão publicada em 28/11/2026](docs/evidence/20261128-web-dashboard-final.png)
 
 Captura demonstrativa datada; não representa resultados comerciais nem comprova alterações posteriores. Outras telas, referências e limites estão na [revisão visual](docs/REVISAO_VISUAL_SISTEMA.md).
 
@@ -30,14 +52,14 @@ Cálculos de treino/nutrição têm [fontes, unidades e limites](docs/CIENCIA.md
 | Banco | MariaDB nativo na demonstração local; Neon PostgreSQL na Vercel, com schema/migrations próprios, conexão pooled no runtime e credenciais administrativas separadas. |
 | Persistência | Dados no servidor e fila de treino por conta no IndexedDB. UUIDs e intenção validada protegem sessões/séries e recebimentos manuais contra replay. |
 | IA | GPT-OSS via Groq Free, chave somente no backend. Consentimento para mensagens digitadas; perfil e ficha não são anexados automaticamente. |
-| Pagamentos | Checkout Mercado Pago exclusivamente sandbox, criação/assinatura/conciliação no servidor; validação externa ainda pendente. |
+| Pagamentos | Checkout Mercado Pago exclusivamente sandbox, Payment Brick para Pix/cartão e conciliação no servidor; testes externos documentados, sem cobrança real. |
 | Landing | React/Vite em repositório separado: [fitflow-LP](https://github.com/EznRB/fitflow-LP). Apresentação do produto, autoria acadêmica e CTA para o aplicativo. |
 
 [Arquitetura e contratos completos](docs/ARQUITETURA.md). Escritas com cookie têm proteção de origem; API sem cache; quotas de login/IA são compartilhadas no banco em produção. Troca de senha própria revoga sessões anteriores por versão da credencial.
 
 ## Executar localmente
 
-Para a apresentação desta semana, veja [Acesso à demonstração e roteiro](docs/APRESENTACAO.md). As cinco contas publicadas tiveram login/restauração conferidos em 13/10/2026. As senhas atuais foram reunidas em um arquivo privado para compartilhar com o professor; as credenciais antigas do Aiven não se aplicam ao Neon atual.
+Os acessos demonstrativos são distribuídos de forma privada. As credenciais antigas do Aiven não se aplicam ao Neon atual. Para uma instalação nova, consulte primeiro o guia de desenvolvimento abaixo.
 
 Docker, WSL e virtualização não são necessários. O ambiente preparado usa MariaDB nativo em `127.0.0.1:3308`, com dados em `.local-db/` e configuração privada identificada. Para **outro computador**, preparar primeiro o runtime/banco conforme [Desenvolvimento](docs/DESENVOLVIMENTO.md); os comandos abaixo retomam o ambiente já configurado.
 
@@ -81,16 +103,39 @@ Consulte [Estado da entrega](docs/STATUS_ENTREGA.md) para contagem da suíte, re
 
 O login no [domínio público](https://fit-flow-indol.vercel.app/) foi recuperado com banco Neon e contas novas. O Aiven antigo ficou inacessível; seus dados e credenciais não foram restaurados. As contas demonstrativas remotas ficam em arquivo privado ignorado. O aplicativo foi integrado à `main` em 13/10/2026; implantação, evidências e situação do PR da landing estão em [Estado da entrega](docs/STATUS_ENTREGA.md).
 
-O objetivo completo ainda tem trabalho pendente. Os gates obrigatórios incluem:
+### Escopo final da entrega
 
-- **Pix/cartão externo:** conta, credenciais e webhook Mercado Pago de teste; cartão aprovado/rejeitado/pendente e Pix QR/pendente sem renovar plano. Sandbox não comprova liquidação Pix. Recebimento manual não cobra nem confirma Pix/cartão; ajuste administrativo não executa reembolso no provedor.
-- **Telefone físico:** instalação PWA, teclado, rotação e reconexão publicada conforme M01–M14. Emulação e testes locais de fila não substituem aparelho físico; nova abertura offline exige reconexão para validar identidade.
-- **IA:** rotação da chave anteriormente exposta pelo titular. Amostras reais conferidas não certificam toda resposta futura; reprovações permanecem documentadas. Histórico do chat fica em memória, não há aplicação automática da ficha nem fallback pago.
-- **UX/UI e landing:** encerramento da revisão de todas as jornadas/estados. A landing foi revisada e integrada em 15/10; integrar os repositórios não comprova os gates externos.
+A entrega é **web**, com administrador, instrutor e aluno. A validação em telefone físico não integra este escopo; recursos responsivos e de persistência local permanecem implementados, sem certificação de uso em todos os aparelhos.
 
-[Auditoria de requisitos e evidências](docs/REVISAO_FINAL.md) · [Plano completo](docs/PLANO_MESTRE_DESENVOLVIMENTO.md).
+- **Pagamentos:** exclusivamente sandbox. Cartão e Pix têm evidências em [Pagamentos de teste](docs/PAGAMENTOS_SANDBOX.md). Sandbox não comprova liquidação real. Recebimento manual não confirma cobrança no provedor, e ajuste administrativo não executa estorno externo.
+- **IA:** assistente educativo com quota gratuita; o histórico fica em memória e rascunhos não são aplicados automaticamente à ficha. Respostas e seleção de exercícios exigem revisão profissional.
+- **Nutrição:** resultados são estimativas baseadas nas fórmulas e hipóteses informadas, sem substituir avaliação individual.
+- **Evidências:** revisões datadas preservam resultados e limitações de cada rodada. Pendências históricas devem ser interpretadas junto ao escopo atual.
+
+Na revisão de runtime `c1800b3`, a CI registrou **1.017 testes aprovados, zero falhas e um ignorado**, além da validação do schema/cliente PostgreSQL. Essa contagem é datada e não certifica todos os fluxos externos. Veja a [revisão web](docs/REVISAO_WEB_2026_11_28.md) e a [rodada de nutrição e IA](docs/REVISAO_NUTRICAO_IA_2026_11_28.md).
+
+## Organização do código
+
+```text
+FitFlow/
+├── client/          # Interface, estilos e recursos locais
+├── server/
+│   ├── src/         # API e regras de negócio
+│   ├── prisma/      # Schemas e migrations
+│   ├── scripts/     # Ambiente, importação e verificações
+│   └── tests/       # Testes automatizados
+├── docs/            # Guias, contratos e evidências datadas
+├── design-system/   # Identidade e diretrizes visuais
+└── .github/         # CI e colaboração
+```
+
+## Colaborar
+
+Consulte [Como contribuir](CONTRIBUTING.md) e a [política de segurança](SECURITY.md). Preserve históricos e migrations; nunca inclua credenciais ou dados privados em commits, capturas e issues.
 
 ## Documentação
+
+[**Abrir o índice de documentação →**](docs/README.md)
 
 | Assunto | Fonte |
 |---|---|
@@ -104,4 +149,8 @@ O objetivo completo ainda tem trabalho pendente. Os gates obrigatórios incluem:
 
 Documentos datados registram decisões e resultados daquele momento, sem substituir a fonte atual ou transformar reprovações em aprovações.
 
-Autoria: Enzo Marcelo Ribeiro Fermiano — Análise e Desenvolvimento de Sistemas, 2026.
+## Autoria
+
+**Enzo Marcelo Ribeiro Fermiano** — Análise e Desenvolvimento de Sistemas · Centro Universitário Módulo · 2026.
+
+Projeto acadêmico de Análise e Projeto de Sistemas II. Bibliotecas e conteúdo do catálogo conservam suas licenças e créditos individuais; consulte os avisos em `client/vendor/` e os detalhes de cada exercício.
