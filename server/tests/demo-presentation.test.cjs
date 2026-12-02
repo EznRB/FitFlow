@@ -21,22 +21,22 @@ function harness() {
     async post(route, body) {
       calls.push(['post', route, body]);
       if (route === '/planos') {
-        const plan = { id: 7, active: true, ...body }; db.plans.push(plan);
+        const plan = { id: 7 + db.plans.length, active: true, ...body }; db.plans.push(plan);
         if (expireAfterPlan) auth.generation++;
         return { data: plan };
       }
       if (route === '/alunos') {
-        const student = { id: 9, ...body, user: { email: body.email } }; db.students.push(student);
+        const student = { id: 9 + db.students.length, ...body, user: { email: body.email } }; db.students.push(student);
         if (breakAfterStudent) { breakAfterStudent = false; throw new Error('network lost after commit'); }
         return { data: { student } };
       }
       if (route === '/treinos') {
-        const workout = { id: 11, instructorId: 1, active: true, ...body }; db.workouts.push(workout); return { data: workout };
+        const workout = { id: 11 + db.workouts.length, instructorId: 1, active: true, ...body }; db.workouts.push(workout); return { data: workout };
       }
       if (route === '/pagamentos') {
         let payment = db.payments.find(item => item.idempotencyKey === body.idempotencyKey);
-        if (!payment) { payment = { id: 13, ...body }; db.payments.push(payment); }
-        else assert.equal(JSON.stringify(body), JSON.stringify(calls.find(item => item[1] === '/pagamentos')[2]));
+        if (!payment) { payment = { id: 13 + db.payments.length, ...body }; db.payments.push(payment); }
+        else assert.equal(JSON.stringify(body), JSON.stringify(calls.find(item => item[1] === '/pagamentos' && item[2].idempotencyKey === body.idempotencyKey)[2]));
         return { data: payment };
       }
       throw new Error('unexpected route');
@@ -97,4 +97,23 @@ test('UI states persistent writes and manual simulation; uses browser and cookie
   assert.match(source, /grava registros demonstrativos no banco/);
   assert.match(source, /navigator\.locks\.request/); assert.match(source, /Auth\.withCookieLock/);
   assert.match(source, /status\.isConnected/);
+});
+
+test('rehearsal namespace stays separate so first presentation click still changes dashboard', async () => {
+  const h = harness(), actor = h.demo.actor();
+  const rehearsal = await h.demo.execute(actor, () => {}, 'ensaio');
+  assert.equal(h.db.students[0].user.email, 'ensaio.1@fitflow.test');
+  await h.demo.execute(actor, () => {}, 'ensaio');
+  assert.equal(h.db.payments.length, 1);
+  const presentation = await h.demo.execute(actor);
+  assert.notEqual(rehearsal.studentId, presentation.studentId);
+  assert.notEqual(rehearsal.paymentId, presentation.paymentId);
+  assert.equal(h.db.students[1].user.email, 'apresentacao.1@fitflow.test');
+  assert.equal(h.db.payments.length, 2);
+});
+
+test('unknown namespace fails before any API request', async () => {
+  const h = harness();
+  await assert.rejects(h.demo.execute(h.demo.actor(), () => {}, 'arbitrario'), /Cenário demonstrativo inválido/);
+  assert.equal(h.calls.length, 0);
 });

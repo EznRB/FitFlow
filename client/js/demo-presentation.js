@@ -20,16 +20,18 @@ const DemoPresentation = {
     if (matches.length > 1) throw new Error('Há mais de um registro demonstrativo correspondente. Revise os registros antes de continuar.');
     return matches[0];
   },
-  async execute(actor, report = () => {}) {
+  async execute(actor, report = () => {}, scenario = 'apresentacao') {
+    if (!['apresentacao', 'ensaio'].includes(scenario)) throw new Error('Cenário demonstrativo inválido.');
     const call = async (method, path, body) => {
       this.assertActor(actor);
       const result = await API[method](path, body);
       this.assertActor(actor);
       return result;
     };
-    const planName = `Plano Apresentação · ADM ${actor.id}`;
-    const email = `apresentacao.${actor.id}@fitflow.test`;
-    const workoutName = 'Ficha didática · Apresentação';
+    const rehearsal = scenario === 'ensaio';
+    const planName = `${rehearsal ? 'Plano Ensaio' : 'Plano Apresentação'} · ADM ${actor.id}`;
+    const email = `${scenario}.${actor.id}@fitflow.test`;
+    const workoutName = rehearsal ? 'Ficha didática · Ensaio' : 'Ficha didática · Apresentação';
     let plan = this.unique(this.list(await call('get', '/planos')), item => item.name === planName);
     if (!plan) plan = (await call('post', '/planos', { name: planName, price: '99.90', durationDays: 30,
       description: 'Plano fictício reservado à apresentação acadêmica.' })).data;
@@ -60,7 +62,7 @@ const DemoPresentation = {
     report('3/4 Ficha didática confirmada: 3 exercícios.');
     const payment = (await call('post', '/pagamentos', { studentId: student.id, planId: plan.id, amount: '99.90',
       paymentMethod: 'simulado', notes: this.notes, expectedActorId: actor.id,
-      idempotencyKey: `f17f10a0-2026-4000-8000-${actor.id.toString(16).padStart(12, '0')}` })).data;
+      idempotencyKey: `${rehearsal ? 'f17f10a1' : 'f17f10a0'}-2026-4000-8000-${actor.id.toString(16).padStart(12, '0')}` })).data;
     if (!Number.isSafeInteger(payment?.id)) throw new Error('O recebimento não foi confirmado. Confira Pagamentos antes de repetir.');
     report(`4/4 Recebimento manual fictício confirmado: R$ 99,90.\nConcluído — aluno #${student.id}, ficha #${workout.id}, recebimento #${payment.id}.\nAbra o dashboard para consultar os indicadores atualizados.`);
     return { planId: plan.id, studentId: student.id, workoutId: workout.id, paymentId: payment.id };
