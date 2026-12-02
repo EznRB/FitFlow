@@ -1,0 +1,10 @@
+.demo-presentation { max-width: 1080px; margin: 0 auto; }
+.demo-presentation header, .demo-presentation article { border: 1px solid var(--border-color, #343b48); border-radius: 18px; padding: 24px; background: var(--bg-card, #19212d); margin-bottom: 18px; }
+.demo-presentation h2 { font-size: 30px; margin: 8px 0 14px; }
+.demo-presentation p, .demo-presentation li { line-height: 1.65; }
+.demo-presentation .demo-eyebrow { color: var(--primary, #f68b45); text-transform: uppercase; letter-spacing: .12em; font-size: 12px; }
+.demo-presentation .demo-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(230px,1fr)); gap: 16px; }
+.demo-presentation article h3 { margin-top: 0; }
+.demo-presentation .demo-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+.demo-presentation .demo-notice { border-left: 3px solid #ed9654; padding-left: 16px; }
+.demo-presentation [role=status] { white-space: pre-line; min-height: 4em; padding: 18px; border: 1px solid var(--border-color, #343b48); border-radius: 12px; }

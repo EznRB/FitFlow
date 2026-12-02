@@ -28,6 +28,8 @@ const Sidebar = {
     { id: 'checkins',    icon: 'calendar-check',   label: 'Check-ins',    page: 'checkins' },
     { section: 'Análise' },
     { id: 'relatorios',  icon: 'bar-chart-3',      label: 'Relatórios',   page: 'relatorios' },
+    { section: 'Apresentação' },
+    { id: 'demo-presentation', icon: 'presentation', label: 'Demonstração guiada', page: 'demo-presentation' },
   ],
 
   /** Itens do menu para ALUNO (TASK 10 — Área do Aluno expandida) */

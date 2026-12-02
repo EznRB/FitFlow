@@ -250,6 +250,12 @@ const App = {
    */
   renderPage(page) {
     const content = document.getElementById('page-content');
+    if (page === 'demo-presentation') {
+      if (typeof DashboardView !== 'undefined') DashboardView.destroyChart();
+      document.getElementById('page-title').textContent = 'Demonstração guiada';
+      DemoPresentation.render(content);
+      return;
+    }
     if (page === 'aluno-historico') {
       if (typeof DashboardView !== 'undefined') DashboardView.destroyChart();
       ProgressaoView.render(content);
