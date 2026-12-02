@@ -116,6 +116,15 @@ const Auth = {
    * @returns {Promise<object>} Dados do usuário
    */
   async login(email, senha) {
+    // Atalhos da apresentação: apenas resolvem o e-mail de contas existentes.
+    // Senha, sessão e autorização continuam validadas normalmente pelo servidor.
+    const identifier = email.trim();
+    const demoEmails = new Map([
+      ['admin', 'admin@fitflow.test'],
+      ['instrutor', 'instrutor@fitflow.test'],
+      ['aluno', 'aluno@fitflow.test'],
+    ]);
+    email = demoEmails.get(identifier.toLowerCase()) || identifier;
     const generation = ++this.generation;
     localStorage.removeItem('fitflow_user'); this.user = null;
     // Aguarda a remoção do cookie anterior antes de emitir o cookie da nova conta.
